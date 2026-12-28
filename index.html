@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>荷比行隨身手冊</title>
+<meta name="claude:search" content="2027 年 5 月荷蘭與比利時八天自由行的隨身手冊網頁。可以切換每一天的時間表、查交通與票價、勾選要搶的門票清單、看一人預算。深色與淺色模式都適用，手機上可以單手翻閱。也可稱為旅遊行程表、trip planner。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f3ee;--card:#fffdf9;--fg:#1d2430;--mut:#667085;--line:#e3ddd2;--acc:#d9531e;--acc2:#1f5f8b;--soft:#fbeadf;--warn:#fff2c9;--warnfg:#6b4e00;--ok:#e3f1e5;--okfg:#235a2b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a22;--card:#1b232d;--fg:#e8edf3;--mut:#9aa7b6;--line:#2c3744;--acc:#ff8a4f;--acc2:#6bb4e6;--soft:#33251d;--warn:#3a3217;--warnfg:#f2d98a;--ok:#1d3322;--okfg:#9fd8a8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a22;--card:#1b232d;--fg:#e8edf3;--mut:#9aa7b6;--line:#2c3744;--acc:#ff8a4f;--acc2:#6bb4e6;--soft:#33251d;--warn:#3a3217;--warnfg:#f2d98a;--ok:#1d3322;--okfg:#9fd8a8;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:860px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:28px 0 12px}
+h1{font-size:clamp(24px,5vw,34px);margin:0 0 6px;line-height:1.25;text-wrap:balance}
+.sub{color:var(--mut);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+.tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;color:var(--fg)}
+.tb{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px;min-width:54px;text-align:center}
+.tab small{display:block;color:var(--mut);font-size:11px;line-height:1.2}
+.tab[aria-selected="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tab[aria-selected="true"] small{color:#ffe6d8}
+</style>
+<div class="wrap">
+<header>
+<h1>荷蘭．比利時自由行隨身手冊</h1>
+<p class="sub">2027/5/5（三）–5/12（三）｜版本 B：鹿特丹 4 晚（5/5–5/8）＋烏特勒支 3 晚（5/9–5/11）</p>
+<div class="chips">
+<span class="chip">去程 5/4 22:50 TPE → 5/5 07:40 AMS</span>
+<span class="chip">回程 5/12 11:00 AMS → 5/13 06:15 TPE</span>
+<span class="chip">全程只換宿 1 次（5/9 早上）</span>
+</div>
+<div class="tools"><button class="tb" id="theme">切換深淺色</button></div>
+</header>
+<nav><div class="tabs" id="tabs" role="tablist"></div></nav>
+</div>
+
+<style>
+main{padding:18px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 6px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:20px;line-height:1.35;text-wrap:balance}
+.card .date{color:var(--mut);font-size:13px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:104px 1fr;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.t{font-variant-numeric:tabular-nums;font-weight:600;color:var(--acc2);font-size:14px;overflow-wrap:anywhere}
+.b{min-width:0}
+.tag{display:inline-block;font-size:11px;border-radius:5px;padding:0 6px;margin-right:4px;background:var(--soft);color:var(--acc);font-weight:600;vertical-align:1px}
+.tip{display:block;margin-top:4px;background:var(--warn);color:var(--warnfg);border-radius:8px;padding:6px 10px;font-size:13.5px}
+.note{background:var(--soft);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.fix{background:var(--ok);color:var(--okfg);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.meta{color:var(--mut);font-size:13.5px;padding:8px 0 10px;border-top:1px solid var(--line)}
+@media (max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+<div class="wrap"><main id="main"></main></div>
+
+<style>
+.sec{margin-top:8px}
+.sec h2{font-size:20px;margin:24px 0 8px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.check input{margin-top:5px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--acc)}
+.check label{min-width:0}
+.check .d{color:var(--mut);font-size:13px;display:block}
+.check input:checked+label{opacity:.55;text-decoration:line-through}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{border-top:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--fg)}
+footer{color:var(--mut);font-size:12.5px;padding:10px 0 40px}
+</style>
+<div class="wrap">
+<section class="sec card" id="todo"><h2>必搶門票與早鳥車票清單（勾選會記在這台裝置）</h2><div id="checks"></div></section>
+<section class="sec card" id="budget"><h2>預算總表（一人．新台幣）</h2><div class="scroll"><table><thead><tr><th>項目</th><th>內容</th><th class="n">低</th><th class="n">高</th><th>來源</th></tr></thead><tbody id="bt"></tbody></table></div>
+<p class="meta">匯率以 €1 ≈ NT$38 估算。住宿為估算值，訂房後換成實際金額。未含：旅平險、網卡／eSIM、伴手禮、洗衣費，以及彈性項目（小孩堤防風車博物館約 €9–12、台夫特新教堂登塔約 €6）。</p></section>
+<section class="sec card" id="pending"><h2>尚未決定的調整（還沒寫進上面的時間表）</h2>
+<div id="pend"></div></section>
+<footer>票價與時刻依 2026/12 查到的資料整理，出發前請再查一次官網。版本 B 手冊加上 2026/12/28 查證的更正。</footer>
+</div>
+
+<script>
+var DAYS=[
+{id:"d1",tab:"D1",md:"5/5 三",title:"Day 1｜解放日：抵達鹿特丹、拱廊市場＋方塊屋",date:"2027/5/5（三）荷蘭解放日",rows:[
+["07:40–11:00","交通","史基浦機場入境提領行李 → 搭 NS 直達火車到鹿特丹中央站（約 30–35 分，2 等單程約 €16，可用海外信用卡／Apple Pay／Google Pay 感應 OVpay 進出站）。出站回頭拍飛碟造型的車站外觀，再到飯店寄放行李。","更正：手冊原本寫飯店走路約 15 分，我查到實際約走 20 分、電車約 10 分。帶行李或趕時間就搭電車，每天去中央站的步行時間也依此調整。"],
+["11:00–13:00","午餐 必看","拱廊市場（Markthal）：從中央站搭地鐵到 Blaak 站約 5 分、約 €2；走路約 1.7 公里、20 分鐘以上，不建議。室內、不受天氣影響，午餐直接在這解決。"],
+["13:15–13:45","必拍","方塊屋＋鉛筆屋，就在拱廊市場旁（走路 3–5 分）。想看裡面可進 Kijk-Kubus 樣品屋（約 €3.50，現場付款）。"],
+["13:45–14:30","必拍 彈性","成龍《我是誰》取景地 Willemswerf（Boompjes 40）：沿 Oude Haven 走約 10 分，馬斯河岸的白色大樓。回程在 Oude Haven 河岸咖啡座坐一下。"],
+["14:30–18:00","休息","回飯店休息消時差，或在中央站周邊散步採買。","備案：若台夫特市集因升天節提前到 5/5，14:45 搭火車到台夫特（約 12–15 分，€4）逛 15:00–16:30，17:00 前回鹿特丹。以 www.delft.nl/markten-delft 公告為準。"],
+["18:00–20:00","晚餐","中央車站或市場周邊餐廳。"],
+["回飯店前","超市","中央站前 AH to go（Stationsplein 16，每天 05:00–23:58）：買 D2 早餐、水，以及 D2 在花園吃的午餐。"]],
+meta:"開放時間：拱廊市場平日約 10:00–20:00；方塊屋步道與外觀全天可拍。步行約 3–4 公里。這天最大的敵人是時差，累了就提早結束。"},
+{id:"d2",tab:"D2",md:"5/6 四",title:"Day 2｜庫肯霍夫鬱金香花園＋台夫特舊城",date:"2027/5/6（四）升天節",rows:[
+["07:10 出發","交通","步行到鹿特丹中央站，搭 07:30 左右的直達火車到萊頓中央站（約 35 分，2 等單程約 €10），約 08:05 到。"],
+["08:05–約 08:50","交通","出站跟著 Keukenhof 指標走到車站旁巴士站，轉搭 854 號專線巴士（約 30 分，含在套票內）到花園。預留約 40 分鐘緩衝，最晚 09:30 前到都趕得上 09:00–09:30 入園時段。","854 號巴士的班次是否從這個時間開始跑，我沒有在官網確認，出發前請在 Qbuzz 官網或 9292 查一次。"],
+["購票","購票","務必提前買「萊頓出發巴士＋門票套票」（含 854 巴士來回＋門票，約 €30–40），建議出發前 2–3 個月。2027 年只開放到 5/9（日）。門票要指定入園時段，這天選 09:00–09:30。"],
+["09:00–12:45","必看 必拍","花園約 3.5 小時：先走戶外花海與風車觀景台（趁人少拍照），10:30 人潮進來後轉進 Willem-Alexander 室內花展館，中途坐下喝咖啡。"],
+["12:45–13:30","午餐","建議自備（前晚在 AH to go 買），在園區草皮或長椅吃。園內餐廳價位偏高、份量偏小。"],
+["13:30–14:00","交通","搭 854 號巴士返回萊頓中央站（含在套票內）。"],
+["14:00–14:30","交通","萊頓搭直達火車到台夫特（約 25–30 分，單程約 €6–7）。"],
+["14:30–16:45","必看 必拍","台夫特 Markt 廣場舊城散策＋市集（約 2 小時 15 分）：新舊教堂外觀與運河倒影，全程步行。市集 17:00 收攤。","升天節：台夫特週四市集在 2026 年曾提前到週三。2027 年要等 4 月底看官網公告。若改到週三，可改在 D1 下午逛。"],
+["16:45–17:15","必看","台夫特藍瓷看看就好：De Candelaer（Kerkstraat 13A，Markt 步行約 2 分）。皇家台夫特工廠步行 20–25 分，不建議專程去。"],
+["17:30–18:45","晚餐","Markt 廣場周邊餐廳。"],
+["19:00","交通","台夫特搭直達火車返回鹿特丹（約 12–15 分，約 €4），約 19:20 返抵飯店。順便在 AH to go 買 D3 早餐。"]],
+meta:"開放時間：花園 08:00–19:30（最擠 10:30–14:00）；台夫特市集 09:00–17:00。步行約 7–8 公里，穿最軟的鞋。"},
+{id:"d3",tab:"D3",md:"5/7 五",title:"Day 3｜布魯塞爾快閃＋皇家美術博物館",date:"2027/5/7（五）",rows:[
+["08:50 出發","交通","步行到鹿特丹中央站，09:10 前到月台，搭 09:30 左右的跨國直達列車（NS＋EuroCity Direct／Eurostar，以訂票為準）。跨國票是動態票價：EuroCity 免對號約 €27–35／趟、Eurostar 對號早鳥約 €30–45／趟，接近出發日可能漲到 €70–90。","跨國列車多為對號座，提早 20 分鐘到月台核對車廂座位。"],
+["購票","購票","出發前 1–2 個月在 NS International 官網搶早鳥票。"],
+["約 11:00","必看 必拍","抵達布魯塞爾後步行到聖休伯特拱廊街（Neuhaus／Pierre Marcolini 巧克力），順道看尿尿小妹（Jeanneke Pis）。"],
+["11:30–14:30","必看","皇家美術博物館：只看一館（古典大師或馬格利特，各 €10，約 1.5 小時）或兩館聯票（€15，約 3 小時）。館址在藝術之丘。","入場分時段、名額有限，想確保時段請先上網買。"],
+["午餐","午餐","黃金大廣場周邊（淡菜配薯條如 Chez Léon 等），看排隊狀況選。"],
+["午餐後","必拍 必吃","尿尿小童（Manneken Pis），順道 Maison Dandoy（Rue au Beurre 31，現烤比利時鬆餅、speculoos 餅乾）。"],
+["～17:15","必看","大廣場周邊自由時間：巧克力店、漫畫牆。想集滿三尿尿，可撥 25–30 分鐘來回尿尿小狗（Rue Antoine Dansaert 一帶，單程約 10–12 分），選項不強制。"],
+["17:30–18:45","交通","搭車直接返回鹿特丹，約 18:45 返抵飯店。去回合計約 €55–90，視早鳥程度。"],
+["19:30–21:00","洗衣","洗 D1–D3 的衣服（預留約 1.5 小時）。訂房時優先挑有洗衣機、烘衣機的飯店；沒有就查附近自助洗衣店（wasserette）。"]],
+fix:"2026/12/28 查證的更正：最快的 EuroCity Direct（約 1 小時 30 分）只停 Amsterdam Zuid、Schiphol、Rotterdam、Antwerp 和 Brussels-Midi，不停 Central。去尿尿小童與大廣場要用 Central／Midi 的哪一站，請依訂到的車次決定。較慢的 EuroCity（約 2 小時 07 分，每天約 16 班）有停 Brussel-Centraal。Midi 轉本地車到 Central 的班次與時間，我沒有查證。",
+meta:"開放時間：皇家美術博物館週二至週五 10:00–17:00，閉館前 45 分鐘停止售票（16:15 前須入場）；拱廊街商店約 10:00 開門；大廣場與尿尿小童戶外 24 小時。步行約 3–4 公里，單程車程 1.5 小時以上，候車時多伸展。"},
+{id:"d4",tab:"D4",md:"5/8 六",title:"Day 4｜小孩堤防風車群＋海牙莫瑞泰斯＋席凡寧根海灘",date:"2027/5/8（六）",rows:[
+["09:30 出發","交通","步行到中央站，搭地鐵到 Leuvehaven 站，再走約 5 分到 Erasmusbrug 碼頭（約 €2）。約 10:00 到，留 20 分鐘緩衝。"],
+["10:20–約 10:50","交通","搭 WaterShuttle 直達小孩堤防（約 30 分；單程 €9.75、來回 €19.50）。不收現金，船位沒滿才賣，建議先在 order.watershuttle.nl 買來回票。","依 2026 夏季班表：鹿特丹出發 09:10、10:20、11:30、12:40…；小孩堤防回程 09:45、10:55、12:05、13:15、14:25…。2027 班表未公布，出發前再查。想早回來可改搭 09:10 那班。"],
+["10:50–13:05","必看 必拍","小孩堤防約 2 小時：沿堤岸步道看世界遺產風車群（步道全天免費）。午餐吃前晚買的三明治。想進風車博物館或搭園區遊船要另買票（約 €9–12）。"],
+["13:15–約 13:50","交通","搭 13:15 WaterShuttle 回 Erasmusbrug 碼頭（錯過下一班 14:25），走到 Leuvehaven 站搭地鐵回中央站（約 €2）。"],
+["約 14:15–14:45","交通","中央站搭直達火車到海牙中央站（約 25–30 分，單程約 €6–6.5）。"],
+["14:45–15:00","交通","步行到莫瑞泰斯美術館（約 10–15 分，免費）。"],
+["15:00–16:30","必看 必拍","莫瑞泰斯皇家美術館（預約 15:00 時段，約 1.5 小時，鎮館之寶《戴珍珠耳環的少女》）。在櫃台買荷蘭博物館卡 Museumkaart（€75）入場，之後國家博物館、梵谷、安妮之家都用這張卡。"],
+["16:30–16:45","必拍","國會議事堂（Binnenhof）水池倒影，就在美術館旁。"],
+["16:45–約 17:10","交通","搭 1 號電車（往 Scheveningen Noorderstrand）到 Vredespaleis 站下車（感應刷卡約 €2–3），上車站用 9292 App 查。"],
+["約 17:10–17:25","必拍","和平宮：在大門外拍外觀就好，裡面導覽要預約，這趟不進去。"],
+["約 17:25–19:00","必看 必拍","再搭 1 號電車到 Kurhaus 站，逛席凡寧根海灘：Kurhaus、碼頭棧橋、沙灘看北海。晚餐可吃炸魚（Kibbeling）。5 月日落約 21:00 後。"],
+["約 19:00","交通","Kurhaus 搭 9 號電車回海牙中央站，再搭直達火車回鹿特丹（約 25–30 分，€6–6.5），約 20:30 回飯店。順便買 D5 早餐。"]],
+meta:"開放時間：莫瑞泰斯 10:00–18:00；其餘戶外景點全天可看。步行約 6–7 公里。這天比較長，隔天換宿日晚上早點休息。"},
+{id:"d5",tab:"D5",md:"5/9 日",title:"Day 5｜換住烏特勒支＋國家博物館＋安妮之家＋運河遊船",date:"2027/5/9（日）換宿日",rows:[
+["08:00","交通","鹿特丹飯店退房，帶行李步行到中央站（約 15 分）。"],
+["08:20–09:00","交通","搭直達火車到烏特勒支（約 40 分，單程約 €12–13）。"],
+["09:00–09:30","交通","到烏特勒支新飯店寄放行李（入住前多數飯店可免費寄放），再回中央車站。","挑離車站走路 10–15 分鐘內的飯店，帶行李不要走太遠。"],
+["09:40–10:10","交通","烏特勒支搭直達火車到阿姆斯特丹中央車站（約 25–30 分，單程約 €9–10）。"],
+["10:10–10:30","交通","轉乘 GVB 電車到博物館廣場（約 15–20 分，感應約 €2–2.5）。"],
+["10:45–12:15","必看","荷蘭國家博物館（預約 10:45，約 1.5 小時，《夜巡》、《倒牛奶的女僕》）。"],
+["12:15–13:00","午餐","博物館廣場周邊。"],
+["13:00–13:20","交通","搭電車到 Westermarkt（安妮之家旁，約 15–20 分，約 €2）。"],
+["13:30–15:00","必看","安妮之家（預約 13:30 場次，約 1.5 小時，中文語音導覽）。","無現場售票，每週二荷蘭時間 10:00（台灣 16:00）開放六週後的票。"],
+["15:00–15:45","必看","約旦區散步：運河邊小店、九條街（Negen Straatjes），找咖啡館坐一下。"],
+["16:00–17:00","必拍","運河遊船（預約 16:00 班次，約 1 小時，約 €18–22／人），選約旦區或中央車站附近上船的公司。"],
+["17:15–17:45","交通","搭直達火車回烏特勒支（約 25–30 分，約 €9–10），回飯店辦理入住。"],
+["18:30–21:00","必看 晚餐","烏特勒支舊城散步（奧德運河、Dom 廣場、米飛兔紅綠燈），再到運河邊碼頭地窖餐廳吃晚餐。"],
+["回飯店前","超市","烏特勒支中央車站 Albert Heijn（Stationsplein 24，平日約 07:00–22:00、週六 08:00–22:00、週日 10:00–22:00）：買 D6 早餐。D6 06:40 出門，超市還沒開，一定要前一晚買。"]],
+meta:"開放時間：國家博物館約 09:00–17:00（須預約）；安妮之家 09:00–22:00（須預約）。這天是週日，人比較多。步行約 6–7 公里。"},
+{id:"d6",tab:"D6",md:"5/10 一",title:"Day 6｜KKday 桑斯安斯風車村＋羊角村一日遊",date:"2027/5/10（一）",rows:[
+["06:40 出發","交通","烏特勒支搭直達火車到阿姆斯特丹中央車站（約 25–30 分，單程約 €9–10），約 07:15 到。不用帶行李。"],
+["約 07:15–07:25","交通","從中央車站北側（IJ 河岸）出口出站，走約 5 分到集合點 K7 Travel Meeting Point（De Ruijterkade）。"],
+["07:45–約 17:45","必看 必拍 午餐","KKday 套裝一日遊（中文導覽，含餐與羊角村遊船門票）：桑斯安斯風車村 → 贊丹樂高小鎮 → 午餐 → 羊角村遊船 1 小時 → 返回阿姆斯特丹，全程約 10 小時。","確切集合地點與時間以 KKday 訂購後通知為準。訂購前確認 5/10 有出團。"],
+["約 17:45","交通","遊覽車回到集合點，走約 5 分回中央車站。"],
+["18:15","交通","搭直達火車返回烏特勒支，約 18:45 到。"],
+["19:00–20:30","晚餐","烏特勒支飯店周邊或舊城。順便在中央站 AH 買 D7 早餐。"],
+["20:30–22:00","洗衣","第二次洗衣（約 1.5 小時），洗 D4–D6 的衣服。"]],
+meta:"步行約 3–4 公里，多數時間搭遊覽車與遊船。"},
+{id:"d7",tab:"D7",md:"5/11 二",title:"Day 7｜烏特勒支舊城＋梵谷博物館",date:"2027/5/11（二）",rows:[
+["09:30 出發","交通","從飯店步行到 Dom 廣場（約 10–15 分），沿奧德運河散步。"],
+["10:00–11:00","必看 必拍","Dom 鐘塔登塔（465 階，週二 10:00–17:00，建議先預約）。","票價、是否只能跟導覽上塔，出發前看官網。"],
+["11:10–11:20","交通","步行到音樂博物館（Steenweg 6，約 5–10 分）。"],
+["11:30–12:30","必看","音樂鐘博物館 Museum Speelklok（可用博物館卡，導覽每半小時一班，約 11:30 進場）。官網沒寫參觀要多久，抓 1 小時；人多時先訂時段。"],
+["12:30–13:30","午餐","走到奧德運河邊吃午餐。"],
+["13:45–14:15","交通","烏特勒支搭直達火車到阿姆斯特丹中央（約 25–30 分，約 €9–10）。"],
+["14:15–14:35","交通","轉乘 GVB 電車到博物館廣場（約 €2–2.5）。"],
+["15:00–17:00","必看","梵谷博物館（預約 15:00，完整觀展 2 小時，《向日葵》、《杏花》），開到 18:00。"],
+["17:15–18:30","晚餐","博物館廣場或市中心晚餐。伴手禮這天一次買（HEMA、Albert Heijn：Stroopwafel、荷蘭起司、Tony's 巧克力）。"],
+["約 19:00","交通","搭直達火車回烏特勒支，約 19:30 回飯店收行李。順便買 D8 早餐。"]],
+meta:"開放時間：Dom 鐘塔與音樂鐘博物館週二 10:00–17:00；梵谷博物館約 09:00–18:00（須預約）。步行約 6–7 公里，Dom 鐘塔要爬 465 階。"},
+{id:"d8",tab:"D8",md:"5/12 三",title:"Day 8｜退房前往機場，11:00 返台",date:"2027/5/12（三）",rows:[
+["06:15","交通","退房離開飯店，到烏特勒支中央車站。訂房挑走路 15 分內到車站的飯店。"],
+["06:40–07:15","交通","搭烏特勒支直達史基浦機場的火車（約 30–35 分，單程約 €9–10，約每 15 分一班），約 07:15 到，距 11:00 起飛約 3 小時 45 分。"],
+["11:00","交通","起飛返台，5/13 06:15 抵台。"]],
+meta:"班次很密，提早到機場多留緩衝，退稅櫃台排隊或安檢人多都不怕。"}
+];
+var CHECKS=[
+["庫肯霍夫套票（5/6）","官網買「萊頓出發 Combi-ticket」，出發前 2–3 個月；選 09:00–09:30 入園時段。2027 年開放到 5/9。"],
+["比利時跨國列車（5/7）","出發前 1–2 個月在 NS International 官網訂早鳥票。確認車次停 Midi 還是 Central。"],
+["皇家美術博物館（5/7）","可到現場買；想確保時段就先上 fine-arts-museum.be 訂。"],
+["荷蘭博物館卡 Museumkaart（5/8）","€75，5/8 在莫瑞泰斯櫃台現場買；31 天內最多 5 次。其他館要先上官網預約，選 Museumkaart 票種。"],
+["莫瑞泰斯美術館 15:00 時段（5/8）","含在博物館卡內，先預約。"],
+["小孩堤防 WaterShuttle 船票（5/8）","來回 €19.50，order.watershuttle.nl，先查 2027 年班表。"],
+["荷蘭國家博物館 10:45（5/9）","含在博物館卡內，出發前一個月預約，週日較搶手。"],
+["安妮之家（5/9）","無現場售票，每週二荷蘭時間 10:00（台灣 16:00）開放六週後那一週的票，要準時搶。"],
+["阿姆斯特丹運河遊船 16:00（5/9）","出發前在官網預約。"],
+["KKday 風車村＋羊角村（5/10）","先確認 5/10 有出團；集合點 K7 Travel Meeting Point，07:45。"],
+["Dom 鐘塔 10:00（5/11）","建議先上網預約。"],
+["音樂鐘博物館（5/11）","出發前看官網要不要先訂時段。"],
+["梵谷博物館 15:00（5/11）","含在博物館卡內，預約 15:00 場次。"],
+["訂房","鹿特丹 4 晚＋烏特勒支 3 晚，優先挑有洗衣機、離車站走路 15 分內的飯店。"],
+["海外刷卡","出發前致電銀行，確認要當交通卡刷的信用卡或 Apple Pay 已開通海外消費與感應。"]
+];
+var BUD=[
+["機票","TPE⇄AMS 來回（已訂）",35000,35000,"實際"],
+["住宿","鹿特丹 4 晚＋烏特勒支 3 晚，雙人房兩人分攤（每晚房價約 €140–200，一人約 €70–100）",18620,26600,"估算"],
+["KKday 套裝","5/10 風車村＋樂高小鎮＋羊角村（含午餐、遊船）",3334,3334,"實際"],
+["交通","NS 火車、跨國列車（布魯塞爾來回 €55–90）、電車、地鐵，各天票價加總約 €212–259",8056,9842,"估算"],
+["門票","庫肯霍夫 €30–40、皇家美術博物館 €10–15、Museumkaart €75、運河遊船 €18–22，合計約 €134–153",5092,5814,"估算"],
+["吃飯","外食和超市各半，合計約 €319–450",12122,17100,"估算"]
+];
+var PEND=[
+["D5 改成「鹿特丹直接去阿姆斯特丹、行李寄存中央車站」","國家博物館 09:00 開、梵谷博物館 09:00 開（需預約定時票），可以排成一早進場。鹿特丹到阿姆斯特丹中央約 43–60 分。中央車站 NS 置物櫃各來源價格不一（約 €7–16／24 小時），要現場看價格與營業時間。烏特勒支飯店的晚間入住時間還沒確認。"],
+["把安妮之家移到 D6 晚上","KKday 約 17:45 回到中央車站，安妮之家開到 22:00。建議訂 19:00 場次。5/10 那週的票依規則推算約 3/30 開賣，還沒在官網確認。洗衣要改到 22:00 之後。"],
+["D2 萊頓到庫肯霍夫","854 號巴士的班次與時間還沒確認。想要輕鬆就維持較長的轉乘時間。"],
+["D3 去程停靠站","快車只停 Midi，要看訂到的車次，以及要不要搭較慢、有停 Central 的 EuroCity。"]
+];
+var KEY="nlbe27-checks";
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function tags(s){return s.split(" ").map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("")}
+var tabs=document.getElementById("tabs"),main=document.getElementById("main");
+DAYS.forEach(function(d){var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.dataset.id=d.id;b.innerHTML=d.tab+"<small>"+d.md+"</small>";b.onclick=function(){show(d.id);try{history.replaceState(null,"","#"+d.id)}catch(e){location.hash=d.id}};tabs.appendChild(b)});
+function show(id){
+  var d=DAYS.filter(function(x){return x.id===id})[0]||DAYS[0];
+  [].forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.dataset.id===d.id?"true":"false")});
+  var h='<article class="card"><h2>'+esc(d.title)+'</h2><div class="date">'+esc(d.date)+'</div>';
+  if(d.fix)h+='<div class="fix">'+esc(d.fix)+'</div>';
+  d.rows.forEach(function(r){
+    var isTag=/^(交通|必看|必拍|午餐|晚餐|超市|洗衣|休息|購票|彈性)/.test(r[1]);
+    h+='<div class="row"><div class="t">'+esc(r[0])+'</div><div class="b">'+(isTag?tags(r[1]):"")+esc(r[isTag?2:1])+(r[isTag?3:2]?'<span class="tip">'+esc(r[isTag?3:2])+'</span>':"")+'</div></div>';
+  });
+  h+='<div class="meta">'+esc(d.meta)+'</div></article>';
+  main.innerHTML=h;
+  var a=tabs.querySelector('[aria-selected="true"]');if(a&&a.scrollIntoView){try{tabs.scrollTo({left:a.offsetLeft-16,behavior:"auto"})}catch(e){}}
+}
+function route(){var id=(location.hash||"").slice(1);show(/^d[1-8]$/.test(id)?id:"d1")}
+window.addEventListener("hashchange",route);route();
+var st=load(),cb=document.getElementById("checks");
+CHECKS.forEach(function(c,i){var id="c"+i;var w=document.createElement("div");w.className="check";w.innerHTML='<input type="checkbox" id="'+id+'"><label for="'+id+'">'+esc(c[0])+'<span class="d">'+esc(c[1])+'</span></label>';var inp=w.firstChild;inp.checked=!!st[id];inp.onchange=function(){var s=load();s[id]=inp.checked;save(s)};cb.appendChild(w)});
+var bt=document.getElementById("bt"),lo=0,hi=0;
+BUD.forEach(function(r){lo+=r[2];hi+=r[3];var tr=document.createElement("tr");tr.innerHTML="<td>"+esc(r[0])+"</td><td>"+esc(r[1])+'</td><td class="n">'+r[2].toLocaleString("en-US")+'</td><td class="n">'+r[3].toLocaleString("en-US")+"</td><td>"+esc(r[4])+"</td>";bt.appendChild(tr)});
+var tr=document.createElement("tr");tr.className="tot";tr.innerHTML='<td>總計</td><td>一人全程（8 天 7 夜）</td><td class="n">'+lo.toLocaleString("en-US")+'</td><td class="n">'+hi.toLocaleString("en-US")+"</td><td></td>";bt.appendChild(tr);
+var pe=document.getElementById("pend");PEND.forEach(function(p){var d=document.createElement("div");d.className="note";d.innerHTML="<b>"+esc(p[0])+"</b><br>"+esc(p[1]);pe.appendChild(d)});
+document.getElementById("theme").onclick=function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+</script>
+</body>
+</html>
