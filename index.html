@@ -11,13 +11,75 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a22;--card:#1b232d;--fg:#e8edf3;--mut:#9aa7b6;--line:#2c3744;--acc:#ff8a4f;--acc2:#6bb4e6;--soft:#33251d;--warn:#3a3217;--warnfg:#f2d98a;--ok:#1d3322;--okfg:#9fd8a8;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#141a22;--card:#1b232d;--fg:#e8edf3;--mut:#9aa7b6;--line:#2c3744;--acc:#ff8a4f;--acc2:#6bb4e6;--soft:#33251d;--warn:#3a3217;--warnfg:#f2d98a;--ok:#1d3322;--okfg:#9fd8a8;color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font:15px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
 .wrap{max-width:860px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
+.row .b.two{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:430px){.row .b.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:10px}.row .b.two .sd>span:first-child{margin-top:0}}
+@supports(container-type:inline-size){#main{container-type:inline-size}@container (min-width:400px){.row .b.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:10px}.row .b.two .sd>span:first-child{margin-top:0}}}
+.row .sd{min-width:0}
+.row .mn{min-width:0}
+.dayc{border-top:4px solid var(--dacc)}
+.dhead{margin:-4px 0 12px;padding:12px 14px;border-radius:10px;background:linear-gradient(135deg,var(--dtint),var(--dtint2))}
+.dhead h2{margin:6px 0 2px;color:var(--dacc)}
+.dhead .date{margin:0}
+.dchip{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--dacc);color:#fff;font-weight:700;font-size:.82rem;letter-spacing:.04em}
+.dtheme{margin-top:8px;font-size:.92rem;color:var(--fg);opacity:.85}
+.dayc .row .t{color:var(--dacc);font-weight:700}
+.dayc .row .mv{background:var(--dtint)}
+.dayc .tag{background:var(--dtint);color:var(--dacc);border:1px solid var(--dacc)}
+.dayc .rt .h,.dayc .meta b{color:var(--dacc)}
+.row .mv{display:block;margin:3px 0 0;padding:5px 8px;border-radius:7px;background:var(--acc2-bg,rgba(31,111,178,.10));color:var(--fg);font-size:.93rem}
+.row .bd{display:block;margin:4px 0 0}
+.row .see{display:block;margin:4px 0 0;padding:5px 8px;border-left:3px solid var(--dacc);background:var(--dtint);border-radius:0 7px 7px 0;font-size:.92rem}
+.row .see .phot{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.row .see .phot a{display:inline-block;padding:3px 10px;border:1px solid var(--dacc);border-radius:999px;color:var(--dacc);text-decoration:none;font-size:12px;font-weight:600}
+.row .see b{display:block;margin:0 0 2px;color:var(--dacc)}
+.row .nt.cmp,.row .ch.cmp{padding:1px 0 1px 8px;background:none;margin:3px 0 0;font-size:.88rem;border-radius:0}
+.row .nt.cmp b,.row .ch.cmp b{display:inline;margin:0 6px 0 0}
+.row details.sd2{margin:4px 0 0}
+@media(min-width:430px){.row details.sd2>summary{display:none}.row details.sd2{margin:0}}
+.row details.sd2>summary{list-style:none;cursor:pointer;font-size:.86rem;color:var(--mut);padding:2px 0;user-select:none}
+.row details.sd2>summary::-webkit-details-marker{display:none}
+.row details.sd2>summary::before{content:"\25b8 ";color:var(--mut)}
+.row details.sd2[open]>summary::before{content:"\25be "}
+.row details.sd2[open]>summary{margin-bottom:2px}
+.row details.sd2>span:first-of-type{margin-top:2px}
+.row .pho{display:block;margin:4px 0 0;padding:5px 8px;border-left:3px solid #1f7a6b;background:rgba(31,122,107,.10);border-radius:0 7px 7px 0;font-size:.9rem}
+.row .pho b{display:block;margin:0 0 2px;color:#1f7a6b}
+.eat h3{margin:18px 0 6px;font-size:1.05rem}
+.eat .it{border-top:1px solid var(--line);padding:9px 0}
+.eat .it:first-of-type{border-top:0}
+.eat .nm{font-weight:700}
+.eat .d{display:block;color:var(--mut);font-size:.9rem;margin-top:3px}
+.bk{display:inline-block;margin-left:7px;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;vertical-align:1px}
+.bk.b1{background:rgba(217,83,30,.14);color:#d9531e;border:1px solid #d9531e}
+.bk.b2{background:rgba(154,106,31,.14);color:#9a6a1f;border:1px solid #9a6a1f}
+.bk.b3{background:rgba(79,122,47,.14);color:#4f7a2f;border:1px solid #4f7a2f}
+.bk.b4{background:rgba(128,128,128,.14);color:var(--mut);border:1px solid var(--mut)}
+.eat .dy{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:5px;background:var(--card);border:1px solid var(--line);font-size:11.5px;font-weight:700}
+.row .bgx{display:block;margin:4px 0 0;padding:5px 8px;border-left:3px solid #6b4fa0;background:rgba(107,79,160,.10);border-radius:0 7px 7px 0;font-size:.9rem}
+.row .bgx b{display:block;margin:0 0 2px;color:#6b4fa0}
+.row .nt{display:block;margin:4px 0 0;padding:5px 8px;border-left:3px solid var(--mut);background:rgba(128,128,128,.10);border-radius:0 7px 7px 0;color:var(--mut);font-size:.9rem}
+.row .nt b{display:block;margin:0 0 2px;color:var(--fg)}
+.row .nt.n-1{border-left-color:#d9531e}
+.row .nt.n-1 b{color:#d9531e}
+.row .nt.n-2{border-left-color:#9a6a1f}
+.row .nt.n-2 b{color:#9a6a1f}
+.row .nt.n-3{border-left-color:#2f6f8f}
+.row .nt.n-3 b{color:#2f6f8f}
+.row .nt.n-4{border-left-color:#4f7a2f}
+.row .nt.n-4 b{color:#4f7a2f}
+.row .nt.n-5{border-left-color:#7a4fa0}
+.row .nt.n-5 b{color:#7a4fa0}
+.row .nt.n-6{border-left-color:#c2456b}
+.row .nt.n-6 b{color:#c2456b}
+.row .ch{display:block;margin:4px 0 0;padding:5px 8px;border-left:3px solid #d9531e;background:rgba(217,83,30,.10);border-radius:0 7px 7px 0;font-size:.9rem}
+.row .ch b{display:block;margin:0 0 2px;color:#d9531e}
+.nolab .mlab{display:none}
+.mlab{pointer-events:none;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:11.5px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.18);white-space:nowrap}
+.mlab::before{display:none}
 header{padding:28px 0 12px}
 h1{font-size:clamp(24px,5vw,34px);margin:0 0 6px;line-height:1.25;text-wrap:balance}
 .sub{color:var(--mut);margin:0}
@@ -32,7 +94,62 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--
 .tab small{display:block;color:var(--mut);font-size:11px;line-height:1.2}
 .tab[aria-selected="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .tab[aria-selected="true"] small{color:#ffe6d8}
+.tab.p{border-radius:999px;min-width:0;padding:6px 14px}
+main{padding:18px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 6px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:20px;line-height:1.35;text-wrap:balance}
+.card .date{color:var(--mut);font-size:13px;margin-bottom:10px}
+.row{display:block;padding:7px 0;border-top:1px solid var(--line)}
+.row>.t{display:block;margin:0 0 3px;font-variant-numeric:tabular-nums;font-weight:700;color:var(--acc2);font-size:13.5px;letter-spacing:.01em}
+.b{min-width:0}
+.tag{display:inline-block;font-size:11px;border-radius:5px;padding:0 6px;margin-right:4px;background:var(--soft);color:var(--acc);font-weight:600;vertical-align:1px}
+.tip{display:block;margin-top:4px;background:var(--warn);color:var(--warnfg);border-radius:8px;padding:6px 10px;font-size:13.5px}
+.note{background:var(--soft);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.fix{background:var(--ok);color:var(--okfg);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.meta{color:var(--mut);font-size:13.5px;padding:8px 0 10px;border-top:1px solid var(--line)}
+@media (max-width:520px){}
+.rt{background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 12px;font-size:14px}
+.rt b.h{display:block;margin-bottom:6px}
+.nd{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1px 9px;font-weight:600}
+.sg{margin:3px 0 3px 14px;padding-left:12px;border-left:3px solid var(--acc);color:var(--mut);font-size:13px}
+.fl{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:4px 0 8px}
+.fl .nd{white-space:nowrap;flex:0 0 auto}
+.sg2{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mut);min-width:84px;max-width:150px;text-align:center;line-height:1.3}
+.sg2 i{font-style:normal;color:var(--acc);font-size:20px;line-height:1}
+.pin{background:#d9531e;color:#fff;border:2px solid #fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:22px;font-size:12px;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.lf{background:#e8e4da}
+.leaflet-container{font:inherit}
+.mp{margin:10px 0}
+.mp img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.mp summary{cursor:pointer;font-weight:600;font-size:14px}
+.mp .cap{color:var(--mut);font-size:12px;margin-top:4px}
+.sec{margin-top:8px}
+.sec h2{font-size:20px;margin:24px 0 8px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.check input{margin-top:5px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--acc)}
+.check label{min-width:0}
+.check .d{color:var(--mut);font-size:13px;display:block}
+.check input:checked+label{opacity:.55;text-decoration:line-through}
+.scroll{overflow-x:auto}
+textarea.tx.s{min-width:96px}
+textarea.tx{font:inherit;font-size:13.5px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 6px;width:100%;min-width:220px;line-height:1.45;resize:vertical;overflow:hidden;display:block}
+input.tx,input.num{font:inherit;font-size:13.5px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 6px;width:100%;min-width:0}
+input.tx{min-width:150px}
+input.tx.s{min-width:72px}
+input.num{width:92px;text-align:right}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+#budget td{vertical-align:top}
+#budget td:nth-child(2){width:50%}
+#budget td:nth-child(1){width:15%}
+#budget .tb{white-space:nowrap}
+th,td{border-top:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--fg)}
+footer{color:var(--mut);font-size:12.5px;padding:10px 0 40px}
 </style>
+</head>
+<body>
 <div class="wrap">
 <header>
 <h1>荷蘭．比利時自由行隨身手冊</h1>
@@ -44,203 +161,198 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--
 </div>
 <div class="tools"><button class="tb" id="theme">切換深淺色</button></div>
 </header>
-<nav><div class="tabs" id="tabs" role="tablist"></div></nav>
+<nav><div class="tabs" id="ptabs" role="tablist"></div><div class="tabs" id="tabs" role="tablist" style="margin-top:8px"></div></nav>
 </div>
 
-<style>
-main{padding:18px 0 60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 6px;margin-bottom:16px}
-.card h2{margin:0 0 4px;font-size:20px;line-height:1.35;text-wrap:balance}
-.card .date{color:var(--mut);font-size:13px;margin-bottom:10px}
-.row{display:grid;grid-template-columns:104px 1fr;gap:4px 12px;padding:10px 0;border-top:1px solid var(--line)}
-.t{font-variant-numeric:tabular-nums;font-weight:600;color:var(--acc2);font-size:14px;overflow-wrap:anywhere}
-.b{min-width:0}
-.tag{display:inline-block;font-size:11px;border-radius:5px;padding:0 6px;margin-right:4px;background:var(--soft);color:var(--acc);font-weight:600;vertical-align:1px}
-.tip{display:block;margin-top:4px;background:var(--warn);color:var(--warnfg);border-radius:8px;padding:6px 10px;font-size:13.5px}
-.note{background:var(--soft);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
-.fix{background:var(--ok);color:var(--okfg);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
-.meta{color:var(--mut);font-size:13.5px;padding:8px 0 10px;border-top:1px solid var(--line)}
-@media (max-width:520px){.row{grid-template-columns:1fr}}
-</style>
 <div class="wrap"><main id="main"></main></div>
 
-<style>
-.sec{margin-top:8px}
-.sec h2{font-size:20px;margin:24px 0 8px}
-.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
-.check input{margin-top:5px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--acc)}
-.check label{min-width:0}
-.check .d{color:var(--mut);font-size:13px;display:block}
-.check input:checked+label{opacity:.55;text-decoration:line-through}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
-th,td{border-top:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
-th{color:var(--mut);font-weight:600;font-size:13px}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.tot td{font-weight:700;border-top:2px solid var(--fg)}
-footer{color:var(--mut);font-size:12.5px;padding:10px 0 40px}
-</style>
 <div class="wrap">
-<section class="sec card" id="todo"><h2>必搶門票與早鳥車票清單（勾選會記在這台裝置）</h2><div id="checks"></div></section>
-<section class="sec card" id="budget"><h2>預算總表（一人．新台幣）</h2><div class="scroll"><table><thead><tr><th>項目</th><th>內容</th><th class="n">低</th><th class="n">高</th><th>來源</th></tr></thead><tbody id="bt"></tbody></table></div>
-<p class="meta">匯率以 €1 ≈ NT$38 估算。住宿為估算值，訂房後換成實際金額。未含：旅平險、網卡／eSIM、伴手禮、洗衣費，以及彈性項目（小孩堤防風車博物館約 €9–12、台夫特新教堂登塔約 €6）。</p></section>
-<section class="sec card" id="pending"><h2>尚未決定的調整（還沒寫進上面的時間表）</h2>
-<div id="pend"></div></section>
-<footer>票價與時刻依 2026/12 查到的資料整理，出發前請再查一次官網。版本 B 手冊加上 2026/12/28 查證的更正。</footer>
-</div>
+<section class="sec card view" id="overview" hidden><h2>八天總覽</h2>
+<p class="sub" style="margin-bottom:8px">住宿：鹿特丹 D1–D4（4 晚）、烏特勒支 D5–D7（3 晚），只在 5/9 早上換宿一次。下面是總覽地圖。點地圖下方的日期卡可以跳到那天。</p>
+<div class="note"><b>付款：</b>火車、巴士、電車、地鐵都支援 OVpay，直接感應信用卡或 Apple Pay／Google Pay，不用買實體交通卡。出發前請銀行確認那張卡已開通海外消費與感應。NS 票價 2027/1/1 起約調漲 4.7%，行程裡寫的票價可能略低。走路超過 15 分鐘都搭車。<br><b>四個 App：</b>NS（即時月台與修路公告）、9292（巴士與電車轉乘）、OVpay（扣款紀錄）、Google Maps（步行導航）。</div>
+<div class="note"><b>三大重點</b><br><b>住宿只換一次：</b>D1–D4 住鹿特丹 4 晚；D5 早上退房，先把行李放到烏特勒支飯店再去阿姆斯特丹，晚上回來入住；D5–D7 住烏特勒支 3 晚，D8 從烏特勒支直達機場。<br><b>每天的節奏：</b>最早出門是 D6（06:15 出門，KKday 07:45 集合）、D8（06:15 去機場）與 D5（06:30 退房）；D2 07:00 出門趕在人潮前入園。市區步行每段都在 15 分鐘內，超過就搭車。<br><b>出發前要注意：</b>D2 升天節，台夫特市集可能提前到週三；KKday 先確認 5/10 有出團；D3 跨國列車快車只停 Brussels-Midi。</div>
 
+
+<div id="ovdays"></div></section>
+
+<section class="sec card view" id="shop" hidden><h2>餐飲與伴手禮</h2><p class="sub" style="margin-bottom:4px">標籤：<span class="bk b1">要訂位</span><span class="bk b2">要排隊</span><span class="bk b3">免預約</span><span class="bk b4">待查證</span>　「待查證」是我查不到訂位規定或營業時間的，出發前自己打電話或看官網。門票類的預約在「必搶門票」那一頁。</p><div class="eat"><h3>餐飲（照天數排）</h3><div class="it"><span class="dy">D1</span><span class="nm">Markthal 拱廊市場（午餐）</span><span class="bk b3">免預約</span><span class="d">Dominee Jan Scharpstraat 298。室內市場，一整排攤位，不用訂位，直接挑。解放日當天的營業時間出發前再查。</span></div><div class="it"><span class="dy">D1</span><span class="nm">Andalus Fish</span><span class="bk b3">免預約</span><span class="d">Markthal 旁走 1 分。只排了 7 分鐘，買了就走。</span></div><div class="it"><span class="dy">D1</span><span class="nm">burnt.（晚餐）</span><span class="bk b4">待查證</span><span class="d">Bergweg 333，在鹿特丹北區。週三至週六 12:00–22:00、週日 12:00–21:00，週一週二公休；5/5 是週三。<b>離住宿 2.2 公里，走路 30 分、搭車也是 30 分</b>（Google 地圖 2026/12/29 查），來回要一小時。訂位需不需要沒查到。</span></div><div class="it"><span class="dy">D2</span><span class="nm">庫肯霍夫園內午餐（自備）</span><span class="bk b3">免預約</span><span class="d">前一晚在鹿特丹中央站 AH to go 買三明治、水果、飲料帶進園區。園內餐廳價位偏高、份量偏小，只當備案。</span></div><div class="it"><span class="dy">D3</span><span class="nm">比利時薯條 Fritland</span><span class="bk b3">免預約</span><span class="d">Rue Henri Maus 49，大廣場走 2 分、拱廊街走 2 分。點小份或中份配一種醬（美乃滋、andalouse、samouraï），吃飽點 mitraillette。每天用新鮮馬鈴薯。外帶窗口，不用訂位。</span></div><div class="it"><span class="dy">D3</span><span class="nm">淡菜配薯條 Chez Léon</span><span class="bk b1">要訂位</span><span class="d">Rue des Bouchers 18，1893 年開到現在，每天 11:30–23:00、週五週六到 23:30。觀光區加上用餐時間常客滿，評論都說先訂位比較保險。</span></div><div class="it"><span class="dy">D3</span><span class="nm">Maison Dandoy</span><span class="bk b3">免預約</span><span class="d">Rue au Beurre 31 旗艦店，1829 年創立，在大廣場與尿尿小童之間。現烤鬆餅配鮮奶油草莓，也可外帶 speculoos 肉桂餅乾。</span></div><div class="it"><span class="dy">D4</span><span class="nm">De Passage 購物廊（午餐）</span><span class="bk b3">免預約</span><span class="d">美術館走 7 分。廊內餐飲店，不用訂位。</span></div><div class="it"><span class="dy">D4</span><span class="nm">炸魚 Kibbeling</span><span class="bk b3">免預約</span><span class="d">席凡寧根海灘邊攤位，外帶。</span></div><div class="it"><span class="dy">D5</span><span class="nm">Van Stapele Koekmakerij</span><span class="bk b2">要排隊</span><span class="d">Rokin 17，每天 10:00–18:00。只賣一種餅乾：黑巧克力外殼、白巧克力內餡，現烤。不能訂位，門口常排到街上。行程排 15:15–15:40，25 分鐘含排隊。</span></div><div class="it"><span class="dy">D5</span><span class="nm">阿姆斯特丹薯條 Vleminckx</span><span class="bk b2">要排隊</span><span class="d">Voetboogstraat 33，1957 年開到現在的小窗口店，只能外帶，常要排隊。招牌是 patatje oorlog（美乃滋＋沙嗲醬＋生洋蔥），醬有 20 多種。</span></div><div class="it"><span class="dy">D5</span><span class="nm">Café Sonneveld（晚餐）</span><span class="bk b3">免預約</span><span class="d">Egelantiersgracht 72-74，Jordaan 區，就在西教堂旁邊。老式 bruin café，荷蘭家常菜（stamppot、肉丸、蘋果派）。一般走進去就有位子；八人以上才需要先談團體菜單。</span></div><div class="it"><span class="dy">D6</span><span class="nm">KKday 一日遊（含午餐）</span><span class="bk b3">免預約</span><span class="d">套裝已含午餐，不用另外安排。</span></div><div class="it"><span class="dy">D7</span><span class="nm">Bond en Smolders（午餐）</span><span class="bk b3">免預約</span><span class="d">Lijnmarkt 9。週二至週五 09:00–17:30、週六 09:00–17:00，週日週一公休；5/11 是週二。烘焙坊兼午餐店，不用訂位，週末常排隊。</span></div><div class="it"><span class="dy">D7</span><span class="nm">Mister NATA</span><span class="bk b3">免預約</span><span class="d">Steenweg 30，葡式蛋塔專賣，有純素版本。外帶為主。營業時間出發前查。</span></div><div class="it"><span class="dy">D7</span><span class="nm">Pizzeria Santa Lucia（晚餐）</span><span class="bk b4">待查證</span><span class="d">行程裡排 16:20–17:05。訂位需求和營業時間都還沒查到。</span></div><div class="it"><span class="dy">D7</span><span class="nm">Dapp Frietwinkel（晚餐）</span><span class="bk b3">免預約</span><span class="d">薯條店，外帶窗口。行程排 19:30–20:05。</span></div><h3>伴手禮</h3><div class="it"><span class="dy">D3</span><span class="nm">比利時巧克力</span><span class="bk b3">免預約</span><span class="d">聖休伯特拱廊街的 Neuhaus、Pierre Marcolini。拱廊街行程停 50 分，夠買。</span></div><div class="it"><span class="dy">D5</span><span class="nm">Tony's Chocolonely 旗艦店</span><span class="bk b3">免預約</span><span class="d">Oudebrugsteeg 15，正好在路上：水壩廣場走 5 分到這裡，再走 6 分就到 Lovers 遊船碼頭。比超市多很多口味。</span></div><div class="it"><span class="dy">D5</span><span class="nm">Van Stapele 餅乾鐵盒</span><span class="bk b2">要排隊</span><span class="d">同一家店，鐵盒裝可以帶回國當伴手禮。要跟現吃的一起排隊。</span></div><div class="it"><span class="dy">D7</span><span class="nm">Stroopwafel、荷蘭起司、Tony's 巧克力</span><span class="bk b3">免預約</span><span class="d">HEMA（17:20–17:45）或烏特勒支中央站 Albert Heijn。D7 一次買齊，隔天就回國，不用提著走好幾天。</span></div><div class="it"><span class="dy">D2</span><span class="nm">台夫特藍瓷</span><span class="bk b3">免預約</span><span class="d">De Candelaer（Kerkstraat 13A），手繪工坊，看看就好，不一定要買。</span></div><div class="it"><span class="dy">—</span><span class="nm">日常補給</span><span class="bk b3">免預約</span><span class="d">鹿特丹中央站前 AH to go（每天 05:00–23:58）買早餐和水；烏特勒支中央站 Albert Heijn 買 D6、D7、D8 早餐。D6 06:15 出門、超市還沒開，一定要前一晚買。</span></div></div></section>
+
+<section class="sec card view" id="todo" hidden><h2>必搶門票與早鳥車票清單（勾選會記在這台裝置）</h2><div id="checks"></div></section>
+<section class="sec card view" id="src" hidden><h2>備忘與來源</h2><h3 style="margin:4px 0 6px;font-size:1.05rem">入境文件、博物館卡、免費廁所</h3>
+<details class="mp" open><summary>免費廁所攻略</summary>
+<div class="note">小紅書：<a href="http://xhslink.com/o/3YUbh5q2UzM" target="_blank" rel="noopener" style="color:var(--acc2)">免費廁所攻略（點開看原文）</a></div></details>
+<details class="mp" open><summary>免申根簽證入境要帶的文件</summary>
+<div class="note"><b>國人以免申根簽證方式前往歐洲 36 個國家及地區觀光旅遊，應準備的文件（請預先備妥並隨身攜帶）：</b>
+<ol style="margin:8px 0 0 18px;padding:0"><li>內載國民身分證統一編號的中華民國有效護照（含晶片護照、機器可判讀護照 MRP）。離開申根國家當日，護照須仍有 3 個月以上效期。</li><li>旅館訂房確認紀錄與付款證明、親友邀請函、旅遊行程表及回程機票。</li><li>足夠維持旅歐期間生活的財力證明，例如現金、旅行支票、信用卡，或邀請方資助的證明文件。</li></ol>
+<br>來源：<a href="https://www.boca.gov.tw/sp-foof-countrycp-01-57-0527d-1.html" target="_blank" rel="noopener" style="color:var(--acc2)">外交部領事事務局</a></div></details>
+<details class="mp" open><summary>荷蘭博物館卡（Museumkaart）：臨時卡與數位卡</summary>
+<div class="note"><b>1. 臨時卡轉數位卡</b><br>註冊臨時卡時可選數位版，透過「My Museum Pass」帳戶申請啟動連結（會收到含 QR code 與啟用連結的 Email）。<br><br>
+<b>2. 非歐盟居民與 App 下載地區限制</b><br>數位版僅限歐盟居民購買，啟動與使用所需的 App 無法在歐盟以外地區下載。非歐盟訪客在荷蘭當地購買的臨時卡，僅限參觀最多 3 家博物館。<br><br>
+<b>3. 數位卡仍需填寫地址</b><br>即使是數位版，仍須填寫地址，用於客服支援、發送重要訊息、開立發票及防弊。<br><br>
+來源：<a href="https://www.museum.nl/en/frequently-asked-questions" target="_blank" rel="noopener" style="color:var(--acc2)">Museum.nl｜Frequently Asked Questions</a>（完整條款以官網為準）</div></details>
+<details class="mp" open><summary>Android：新增荷蘭 Google 帳號下載 Museumkaart App</summary>
+<div class="note"><b>Google Play 帳號改國家地區，一年內只能改一次，所以不要改原本常用的台灣帳號，直接新增第二個帳號。</b>
+<ol style="margin:8px 0 0 18px;padding:0"><li><b>新增 Google 帳號：</b>手機「設定 ＞ 密碼與帳戶（或帳號與備份）＞ 新增帳戶 ＞ Google」，建立一個全新帳號。</li><li><b>切換帳號並設定地區：</b>開 Google Play 商店，點右上角頭像切到新帳號。若沒自動判定為荷蘭區，可開 VPN 連到荷蘭伺服器，再到 Play 商店「設定 ＞ 一般 ＞ 帳戶和裝置偏好設定」，把國家和個人資料切換為荷蘭。</li><li><b>下載 App：</b>在該帳號下搜尋 Museumkaart 並安裝（若跳出新增付款方式，按「略過」）。</li><li><b>切回原帳號：</b>安裝完成後，點 Play 商店右上角頭像，切回原本的台灣 Google 帳號即可正常使用。</li></ol></div></details>
+<h3 style="margin:22px 0 6px;font-size:1.05rem">交通與景點來源</h3>
+<p class="sub" style="margin-bottom:8px">來源索引來自你的「2027 荷比八日交通行程表」，查核日期 2026/12/27。每一筆寫了用途與限制。Rome2Rio、Rijden de Treinen 屬第三方資料，實際票價與班次以 NS 等官網為準。</p>
+<div id="srclist"></div></section>
+
+<section class="sec card view" id="budget" hidden><h2>預算總表（一人．新台幣）</h2><div class="note" id="conv" style="margin-bottom:10px"><b>匯率換算</b><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px"><label style="display:flex;align-items:center;gap:4px">€<input id="cEur" type="number" inputmode="decimal" step="0.01" class="num" style="width:110px" aria-label="歐元"></label><span>＝</span><label style="display:flex;align-items:center;gap:4px">NT$<input id="cNtd" type="number" inputmode="decimal" step="1" class="num" style="width:120px" aria-label="新台幣"></label><label style="display:flex;align-items:center;gap:4px;margin-left:auto">匯率 €1＝NT$<input id="cRate" type="number" inputmode="decimal" step="0.1" class="num" style="width:80px" aria-label="匯率"></label></div><div style="margin-top:8px">總計 <b id="thi2"></b> 元，約 <b id="teur"></b></div><div class="cap" style="margin-top:6px">兩格都可以打，會互相換算。改匯率，下面的總計歐元也跟著重算。出發前用當天的牌告匯率更新這格（台銀 rate.bot.com.tw）。</div></div><div class="scroll"><table><thead><tr><th>項目</th><th>內容</th><th class="n">金額 NT$</th><th>來源</th><th></th></tr></thead><tbody id="bt"></tbody></table></div>
+<p class="meta">金額一律用估算區間的高值（上限）提列，確定後自己改成實際金額。金額和文字都可以直接改，會記在這台裝置，總計會自動重算。匯率預設 €1 ≈ NT$36（2026/12/28 即期約 35.28，現金賣出通常再高 1 元多，抓 36 比較保險）。可在上面的換算器改。住宿為估算值，訂房後換成實際金額。未含：旅平險、網卡／eSIM、伴手禮、洗衣費，以及彈性項目（方塊屋樣品屋 Kijk-Kubus 約 €3.50、台夫特新教堂登塔約 €6）。Dom 鐘塔成人 €13.50（官網價）已列入。</p></section>
+<section class="sec card view" id="pending" hidden><h2>尚未決定的調整（還沒寫進上面的時間表）</h2>
+<div id="pend"></div></section>
+
+
+<footer>各日行程底下有官方連結。票價與時刻依 2026/12 查到的資料整理，出發前請再查一次官網。版本 B 手冊加上 2026/12/28 查證的更正。</footer>
+</div>
 <script>
-var DAYS=[
-{id:"d1",tab:"D1",md:"5/5 三",title:"Day 1｜解放日：抵達鹿特丹、拱廊市場＋方塊屋",date:"2027/5/5（三）荷蘭解放日",rows:[
-["07:40–11:00","交通","史基浦機場入境提領行李 → 搭 NS 直達火車到鹿特丹中央站（約 30–35 分，2 等單程約 €16，可用海外信用卡／Apple Pay／Google Pay 感應 OVpay 進出站）。出站回頭拍飛碟造型的車站外觀，再到飯店寄放行李。","更正：手冊原本寫飯店走路約 15 分，我查到實際約走 20 分、電車約 10 分。帶行李或趕時間就搭電車，每天去中央站的步行時間也依此調整。"],
-["11:00–13:00","午餐 必看","拱廊市場（Markthal）：從中央站搭地鐵到 Blaak 站約 5 分、約 €2；走路約 1.7 公里、20 分鐘以上，不建議。室內、不受天氣影響，午餐直接在這解決。"],
-["13:15–13:45","必拍","方塊屋＋鉛筆屋，就在拱廊市場旁（走路 3–5 分）。想看裡面可進 Kijk-Kubus 樣品屋（約 €3.50，現場付款）。"],
-["13:45–14:30","必拍 彈性","成龍《我是誰》取景地 Willemswerf（Boompjes 40）：沿 Oude Haven 走約 10 分，馬斯河岸的白色大樓。回程在 Oude Haven 河岸咖啡座坐一下。"],
-["14:30–18:00","休息","回飯店休息消時差，或在中央站周邊散步採買。","備案：若台夫特市集因升天節提前到 5/5，14:45 搭火車到台夫特（約 12–15 分，€4）逛 15:00–16:30，17:00 前回鹿特丹。以 www.delft.nl/markten-delft 公告為準。"],
-["18:00–20:00","晚餐","中央車站或市場周邊餐廳。"],
-["回飯店前","超市","中央站前 AH to go（Stationsplein 16，每天 05:00–23:58）：買 D2 早餐、水，以及 D2 在花園吃的午餐。"]],
-meta:"開放時間：拱廊市場平日約 10:00–20:00；方塊屋步道與外觀全天可拍。步行約 3–4 公里。這天最大的敵人是時差，累了就提早結束。"},
-{id:"d2",tab:"D2",md:"5/6 四",title:"Day 2｜庫肯霍夫鬱金香花園＋台夫特舊城",date:"2027/5/6（四）升天節",rows:[
-["07:10 出發","交通","步行到鹿特丹中央站，搭 07:30 左右的直達火車到萊頓中央站（約 35 分，2 等單程約 €10），約 08:05 到。"],
-["08:05–約 08:50","交通","出站跟著 Keukenhof 指標走到車站旁巴士站，轉搭 854 號專線巴士（約 30 分，含在套票內）到花園。預留約 40 分鐘緩衝，最晚 09:30 前到都趕得上 09:00–09:30 入園時段。","854 號巴士的班次是否從這個時間開始跑，我沒有在官網確認，出發前請在 Qbuzz 官網或 9292 查一次。"],
-["購票","購票","務必提前買「萊頓出發巴士＋門票套票」（含 854 巴士來回＋門票，約 €30–40），建議出發前 2–3 個月。2027 年只開放到 5/9（日）。門票要指定入園時段，這天選 09:00–09:30。"],
-["09:00–12:45","必看 必拍","花園約 3.5 小時：先走戶外花海與風車觀景台（趁人少拍照），10:30 人潮進來後轉進 Willem-Alexander 室內花展館，中途坐下喝咖啡。"],
-["12:45–13:30","午餐","建議自備（前晚在 AH to go 買），在園區草皮或長椅吃。園內餐廳價位偏高、份量偏小。"],
-["13:30–14:00","交通","搭 854 號巴士返回萊頓中央站（含在套票內）。"],
-["14:00–14:30","交通","萊頓搭直達火車到台夫特（約 25–30 分，單程約 €6–7）。"],
-["14:30–16:45","必看 必拍","台夫特 Markt 廣場舊城散策＋市集（約 2 小時 15 分）：新舊教堂外觀與運河倒影，全程步行。市集 17:00 收攤。","升天節：台夫特週四市集在 2026 年曾提前到週三。2027 年要等 4 月底看官網公告。若改到週三，可改在 D1 下午逛。"],
-["16:45–17:15","必看","台夫特藍瓷看看就好：De Candelaer（Kerkstraat 13A，Markt 步行約 2 分）。皇家台夫特工廠步行 20–25 分，不建議專程去。"],
-["17:30–18:45","晚餐","Markt 廣場周邊餐廳。"],
-["19:00","交通","台夫特搭直達火車返回鹿特丹（約 12–15 分，約 €4），約 19:20 返抵飯店。順便在 AH to go 買 D3 早餐。"]],
-meta:"開放時間：花園 08:00–19:30（最擠 10:30–14:00）；台夫特市集 09:00–17:00。步行約 7–8 公里，穿最軟的鞋。"},
-{id:"d3",tab:"D3",md:"5/7 五",title:"Day 3｜布魯塞爾快閃＋皇家美術博物館",date:"2027/5/7（五）",rows:[
-["08:50 出發","交通","步行到鹿特丹中央站，09:10 前到月台，搭 09:30 左右的跨國直達列車（NS＋EuroCity Direct／Eurostar，以訂票為準）。跨國票是動態票價：EuroCity 免對號約 €27–35／趟、Eurostar 對號早鳥約 €30–45／趟，接近出發日可能漲到 €70–90。","跨國列車多為對號座，提早 20 分鐘到月台核對車廂座位。"],
-["購票","購票","出發前 1–2 個月在 NS International 官網搶早鳥票。"],
-["約 11:00","必看 必拍","抵達布魯塞爾後步行到聖休伯特拱廊街（Neuhaus／Pierre Marcolini 巧克力），順道看尿尿小妹（Jeanneke Pis）。"],
-["11:30–14:30","必看","皇家美術博物館：只看一館（古典大師或馬格利特，各 €10，約 1.5 小時）或兩館聯票（€15，約 3 小時）。館址在藝術之丘。","入場分時段、名額有限，想確保時段請先上網買。"],
-["午餐","午餐","黃金大廣場周邊（淡菜配薯條如 Chez Léon 等），看排隊狀況選。"],
-["午餐後","必拍 必吃","尿尿小童（Manneken Pis），順道 Maison Dandoy（Rue au Beurre 31，現烤比利時鬆餅、speculoos 餅乾）。"],
-["～17:15","必看","大廣場周邊自由時間：巧克力店、漫畫牆。想集滿三尿尿，可撥 25–30 分鐘來回尿尿小狗（Rue Antoine Dansaert 一帶，單程約 10–12 分），選項不強制。"],
-["17:30–18:45","交通","搭車直接返回鹿特丹，約 18:45 返抵飯店。去回合計約 €55–90，視早鳥程度。"],
-["19:30–21:00","洗衣","洗 D1–D3 的衣服（預留約 1.5 小時）。訂房時優先挑有洗衣機、烘衣機的飯店；沒有就查附近自助洗衣店（wasserette）。"]],
-fix:"2026/12/28 查證的更正：最快的 EuroCity Direct（約 1 小時 30 分）只停 Amsterdam Zuid、Schiphol、Rotterdam、Antwerp 和 Brussels-Midi，不停 Central。去尿尿小童與大廣場要用 Central／Midi 的哪一站，請依訂到的車次決定。較慢的 EuroCity（約 2 小時 07 分，每天約 16 班）有停 Brussel-Centraal。Midi 轉本地車到 Central 的班次與時間，我沒有查證。",
-meta:"開放時間：皇家美術博物館週二至週五 10:00–17:00，閉館前 45 分鐘停止售票（16:15 前須入場）；拱廊街商店約 10:00 開門；大廣場與尿尿小童戶外 24 小時。步行約 3–4 公里，單程車程 1.5 小時以上，候車時多伸展。"},
-{id:"d4",tab:"D4",md:"5/8 六",title:"Day 4｜小孩堤防風車群＋海牙莫瑞泰斯＋席凡寧根海灘",date:"2027/5/8（六）",rows:[
-["09:30 出發","交通","步行到中央站，搭地鐵到 Leuvehaven 站，再走約 5 分到 Erasmusbrug 碼頭（約 €2）。約 10:00 到，留 20 分鐘緩衝。"],
-["10:20–約 10:50","交通","搭 WaterShuttle 直達小孩堤防（約 30 分；單程 €9.75、來回 €19.50）。不收現金，船位沒滿才賣，建議先在 order.watershuttle.nl 買來回票。","依 2026 夏季班表：鹿特丹出發 09:10、10:20、11:30、12:40…；小孩堤防回程 09:45、10:55、12:05、13:15、14:25…。2027 班表未公布，出發前再查。想早回來可改搭 09:10 那班。"],
-["10:50–13:05","必看 必拍","小孩堤防約 2 小時：沿堤岸步道看世界遺產風車群（步道全天免費）。午餐吃前晚買的三明治。想進風車博物館或搭園區遊船要另買票（約 €9–12）。"],
-["13:15–約 13:50","交通","搭 13:15 WaterShuttle 回 Erasmusbrug 碼頭（錯過下一班 14:25），走到 Leuvehaven 站搭地鐵回中央站（約 €2）。"],
-["約 14:15–14:45","交通","中央站搭直達火車到海牙中央站（約 25–30 分，單程約 €6–6.5）。"],
-["14:45–15:00","交通","步行到莫瑞泰斯美術館（約 10–15 分，免費）。"],
-["15:00–16:30","必看 必拍","莫瑞泰斯皇家美術館（預約 15:00 時段，約 1.5 小時，鎮館之寶《戴珍珠耳環的少女》）。在櫃台買荷蘭博物館卡 Museumkaart（€75）入場，之後國家博物館、梵谷、安妮之家都用這張卡。"],
-["16:30–16:45","必拍","國會議事堂（Binnenhof）水池倒影，就在美術館旁。"],
-["16:45–約 17:10","交通","搭 1 號電車（往 Scheveningen Noorderstrand）到 Vredespaleis 站下車（感應刷卡約 €2–3），上車站用 9292 App 查。"],
-["約 17:10–17:25","必拍","和平宮：在大門外拍外觀就好，裡面導覽要預約，這趟不進去。"],
-["約 17:25–19:00","必看 必拍","再搭 1 號電車到 Kurhaus 站，逛席凡寧根海灘：Kurhaus、碼頭棧橋、沙灘看北海。晚餐可吃炸魚（Kibbeling）。5 月日落約 21:00 後。"],
-["約 19:00","交通","Kurhaus 搭 9 號電車回海牙中央站，再搭直達火車回鹿特丹（約 25–30 分，€6–6.5），約 20:30 回飯店。順便買 D5 早餐。"]],
-meta:"開放時間：莫瑞泰斯 10:00–18:00；其餘戶外景點全天可看。步行約 6–7 公里。這天比較長，隔天換宿日晚上早點休息。"},
-{id:"d5",tab:"D5",md:"5/9 日",title:"Day 5｜換住烏特勒支＋國家博物館＋安妮之家＋運河遊船",date:"2027/5/9（日）換宿日",rows:[
-["08:00","交通","鹿特丹飯店退房，帶行李步行到中央站（約 15 分）。"],
-["08:20–09:00","交通","搭直達火車到烏特勒支（約 40 分，單程約 €12–13）。"],
-["09:00–09:30","交通","到烏特勒支新飯店寄放行李（入住前多數飯店可免費寄放），再回中央車站。","挑離車站走路 10–15 分鐘內的飯店，帶行李不要走太遠。"],
-["09:40–10:10","交通","烏特勒支搭直達火車到阿姆斯特丹中央車站（約 25–30 分，單程約 €9–10）。"],
-["10:10–10:30","交通","轉乘 GVB 電車到博物館廣場（約 15–20 分，感應約 €2–2.5）。"],
-["10:45–12:15","必看","荷蘭國家博物館（預約 10:45，約 1.5 小時，《夜巡》、《倒牛奶的女僕》）。"],
-["12:15–13:00","午餐","博物館廣場周邊。"],
-["13:00–13:20","交通","搭電車到 Westermarkt（安妮之家旁，約 15–20 分，約 €2）。"],
-["13:30–15:00","必看","安妮之家（預約 13:30 場次，約 1.5 小時，中文語音導覽）。","無現場售票，每週二荷蘭時間 10:00（台灣 16:00）開放六週後的票。"],
-["15:00–15:45","必看","約旦區散步：運河邊小店、九條街（Negen Straatjes），找咖啡館坐一下。"],
-["16:00–17:00","必拍","運河遊船（預約 16:00 班次，約 1 小時，約 €18–22／人），選約旦區或中央車站附近上船的公司。"],
-["17:15–17:45","交通","搭直達火車回烏特勒支（約 25–30 分，約 €9–10），回飯店辦理入住。"],
-["18:30–21:00","必看 晚餐","烏特勒支舊城散步（奧德運河、Dom 廣場、米飛兔紅綠燈），再到運河邊碼頭地窖餐廳吃晚餐。"],
-["回飯店前","超市","烏特勒支中央車站 Albert Heijn（Stationsplein 24，平日約 07:00–22:00、週六 08:00–22:00、週日 10:00–22:00）：買 D6 早餐。D6 06:40 出門，超市還沒開，一定要前一晚買。"]],
-meta:"開放時間：國家博物館約 09:00–17:00（須預約）；安妮之家 09:00–22:00（須預約）。這天是週日，人比較多。步行約 6–7 公里。"},
-{id:"d6",tab:"D6",md:"5/10 一",title:"Day 6｜KKday 桑斯安斯風車村＋羊角村一日遊",date:"2027/5/10（一）",rows:[
-["06:40 出發","交通","烏特勒支搭直達火車到阿姆斯特丹中央車站（約 25–30 分，單程約 €9–10），約 07:15 到。不用帶行李。"],
-["約 07:15–07:25","交通","從中央車站北側（IJ 河岸）出口出站，走約 5 分到集合點 K7 Travel Meeting Point（De Ruijterkade）。"],
-["07:45–約 17:45","必看 必拍 午餐","KKday 套裝一日遊（中文導覽，含餐與羊角村遊船門票）：桑斯安斯風車村 → 贊丹樂高小鎮 → 午餐 → 羊角村遊船 1 小時 → 返回阿姆斯特丹，全程約 10 小時。","確切集合地點與時間以 KKday 訂購後通知為準。訂購前確認 5/10 有出團。"],
-["約 17:45","交通","遊覽車回到集合點，走約 5 分回中央車站。"],
-["18:15","交通","搭直達火車返回烏特勒支，約 18:45 到。"],
-["19:00–20:30","晚餐","烏特勒支飯店周邊或舊城。順便在中央站 AH 買 D7 早餐。"],
-["20:30–22:00","洗衣","第二次洗衣（約 1.5 小時），洗 D4–D6 的衣服。"]],
-meta:"步行約 3–4 公里，多數時間搭遊覽車與遊船。"},
-{id:"d7",tab:"D7",md:"5/11 二",title:"Day 7｜烏特勒支舊城＋梵谷博物館",date:"2027/5/11（二）",rows:[
-["09:30 出發","交通","從飯店步行到 Dom 廣場（約 10–15 分），沿奧德運河散步。"],
-["10:00–11:00","必看 必拍","Dom 鐘塔登塔（465 階，週二 10:00–17:00，建議先預約）。","票價、是否只能跟導覽上塔，出發前看官網。"],
-["11:10–11:20","交通","步行到音樂博物館（Steenweg 6，約 5–10 分）。"],
-["11:30–12:30","必看","音樂鐘博物館 Museum Speelklok（可用博物館卡，導覽每半小時一班，約 11:30 進場）。官網沒寫參觀要多久，抓 1 小時；人多時先訂時段。"],
-["12:30–13:30","午餐","走到奧德運河邊吃午餐。"],
-["13:45–14:15","交通","烏特勒支搭直達火車到阿姆斯特丹中央（約 25–30 分，約 €9–10）。"],
-["14:15–14:35","交通","轉乘 GVB 電車到博物館廣場（約 €2–2.5）。"],
-["15:00–17:00","必看","梵谷博物館（預約 15:00，完整觀展 2 小時，《向日葵》、《杏花》），開到 18:00。"],
-["17:15–18:30","晚餐","博物館廣場或市中心晚餐。伴手禮這天一次買（HEMA、Albert Heijn：Stroopwafel、荷蘭起司、Tony's 巧克力）。"],
-["約 19:00","交通","搭直達火車回烏特勒支，約 19:30 回飯店收行李。順便買 D8 早餐。"]],
-meta:"開放時間：Dom 鐘塔與音樂鐘博物館週二 10:00–17:00；梵谷博物館約 09:00–18:00（須預約）。步行約 6–7 公里，Dom 鐘塔要爬 465 階。"},
-{id:"d8",tab:"D8",md:"5/12 三",title:"Day 8｜退房前往機場，11:00 返台",date:"2027/5/12（三）",rows:[
-["06:15","交通","退房離開飯店，到烏特勒支中央車站。訂房挑走路 15 分內到車站的飯店。"],
-["06:40–07:15","交通","搭烏特勒支直達史基浦機場的火車（約 30–35 分，單程約 €9–10，約每 15 分一班），約 07:15 到，距 11:00 起飛約 3 小時 45 分。"],
-["11:00","交通","起飛返台，5/13 06:15 抵台。"]],
-meta:"班次很密，提早到機場多留緩衝，退稅櫃台排隊或安檢人多都不怕。"}
-];
+var DTH={"d1": ["#2f6f8f", "47,111,143", "鹿特丹建築：方塊屋、拱廊市場、戰後重建"], "d2": ["#c2456b", "194,69,107", "鬱金香與老城：庫肯霍夫、台夫特"], "d3": ["#9a6a1f", "154,106,31", "布魯塞爾：大廣場、巧克力、拱廊街"], "d4": ["#1f7a6b", "31,122,107", "海牙與北海：美術館、和平宮、海灘"], "d5": ["#c25a1f", "194,90,31", "阿姆斯特丹：博物館、運河、安妮之家"], "d6": ["#4f7a2f", "79,122,47", "風車與水鄉：桑斯安斯、羊角村"], "d7": ["#7a4fa0", "122,79,160", "烏特勒支：Dom 鐘塔、米飛兔"], "d8": ["#5a6672", "90,102,114", "返程：烏特勒支直達機場"]};
+var DAYS=[{"id": "d1", "tab": "D1", "md": "5/5 三", "title": "Day 1｜抵達、寄物、鹿特丹建築散步", "date": "2027/5/5（三）荷蘭解放日", "rows": [["07:40–10:05", "", "", "<b>Schiphol 機場（航班抵達）</b>　停留約 145 分。", "預留 145 分鐘入境、領行李、整理。", "", "", "", "", [["行李與住宿", "預留 145 分鐘入境、領行李、整理。"]]], ["10:20–10:30", "", "從Schiphol 機場（航班抵達）走過去，約 10 分。", "<b>Schiphol Airport 火車站</b>　停留約 10 分。", "車站在機場航廈下方，預留時間找月台、加購高速車資。", "", "", "", "", [["交通", "車站在機場航廈下方，預留時間找月台、加購高速車資。"]]], ["11:10–11:12", "交通", "在Schiphol Airport 火車站搭Intercity Direct（NS），約 27 分，約 €19.6／人，到Rotterdam Centraal（鹿特丹中央車站）下車。（車種是候選，出發前用 NS App 或 9292 再查一次。）", "<b>Rotterdam Centraal（鹿特丹中央車站）</b>　停留約 2 分。", "這段走高速線，車資分兩筆：Schiphol→鹿特丹的普通二等車票約 €16.40，加上高速線加價（Intercity direct toeslag）約 €2.90–3.20，合計約 €19.6。加價在月台的加價機買，或先上 NS 官網買。各來源價格不一，出發前以 NS 官網為準。　出站順便回頭拍車站的飛碟造型外觀，站前廣場就拍得到全景。　2027出發前核價。", "", "", "", "", [["交通", "這段走高速線，車資分兩筆：Schiphol→鹿特丹的普通二等車票約 €16.40，加上高速線加價（Intercity direct toeslag）約 €2.90–3.20，合計約 €19.6。加價在月台的加價機買，或先上 NS 官網買。各來源價格不一，出發前以 NS 官網為準。"], ["行李與住宿", "出站順便回頭拍車站的飛碟造型外觀，站前廣場就拍得到全景。"], ["提醒", "2027出發前核價。"]]], ["11:32–12:10", "", "從Rotterdam Centraal（鹿特丹中央車站）走過去，約 16 分。", "<b>CityHub 鹿特丹</b>　停留約 38 分。", "回飯店休息消時差，或在中央站周邊散步採買。　建議先寄行李，15:00後再正式入住；假日確認櫃台。", "", "", "", "", [["採買", "回飯店休息消時差，或在中央站周邊散步採買。"], ["行李與住宿", "建議先寄行李，15:00後再正式入住；假日確認櫃台。"]]], ["12:30–13:25", "午餐", "從CityHub 鹿特丹走過去，約 15 分。", "<b>Markthal</b>　停留約 55 分。", "午餐＋室內市場，解放日營業時間出發前查。　拱廊市場（Markthal）：室內、不受天氣影響，午餐直接在這解決。", "", "2014 年開幕，MVRDV 設計。拱形裡面是 228 戶住宅，市場在下方。天花板是 Arno Coenen 與 Iris Roskam 的《豐饒之角》，11,000 平方公尺、印在 4,500 片穿孔鋁板上，被稱為「鹿特丹的西斯汀禮拜堂」。這道拱門蓋在 Rotte 河邊，1270 年鹿特丹就是在這裡建城的。", "抬頭看天花板的《豐饒之角》，放大的水果、蔬菜、魚、花和昆蟲，靈感來自 17 世紀荷蘭靜物畫。中央樓梯旁有小展區，展出蓋這棟樓時挖到的早期聚落遺物。", "站在拱門正下方的中央位置往上拍，整片《豐饒之角》才進得了畫面。市場內可自由拍照。12:30 午餐時段人最多，進來先拍再找攤位。停 55 分含吃飯。", [["營業時間", "午餐＋室內市場，解放日營業時間出發前查。"], ["提醒", "拱廊市場（Markthal）：室內、不受天氣影響，午餐直接在這解決。"]]], ["13:30–13:37", "", "從Markthal走過去，約 1 分。", "<b>Andalus Fish</b>　停留約 7 分。", "可短暫購買或略過。", "", "", "", "", [["提醒", "可短暫購買或略過。"]]], ["13:45–14:00", "必拍", "從Andalus Fish走過去，約 5 分。", "<b>方塊屋 Cube Houses</b>　停留約 15 分。", "Kijk-Kubus 樣品屋的開放時間出發前查官網。", "", "Piet Blom 設計，1978–1984 年蓋成，共 38 戶。市府要在馬路上方蓋可以走人的住宅，他就把立方體斜放在六角形柱子上，整片取名「Blaakse Bos」（Blaak 的森林），一戶就是一棵樹。鉛筆屋是同一個案子的高塔。", "從下方往上拍整排斜立的立方體最好看。想看裡面長怎樣，可進樣品屋 Kijk-Kubus，裡面有家具、模型和布洛姆的設計說明。", "從 Blaak 站前廣場往上拍，整排斜立的立方體連成一線。停 15 分只夠拍外觀；要進 Kijk-Kubus 樣品屋（約 €3.50，現場付）再加 20–30 分。", [["營業時間", "Kijk-Kubus 樣品屋的開放時間出發前查官網。"]]], ["14:05–14:18", "必拍", "從方塊屋 Cube Houses走過去，約 1 分。", "<b>Blaaktoren (Het Potlood)</b>　停留約 13 分。", "", "", "", "跟方塊屋同一組建築，從 Blaak 站前廣場可以把鉛筆屋和方塊屋一起framing進同一張。", "退到 Blaak 站前廣場，鉛筆屋和方塊屋可以框進同一張。停 13 分純拍照。", []], ["14:30–14:45", "必拍", "從Blaaktoren (Het Potlood)走過去，約 8 分。", "<b>Willemswerf</b>　停留約 15 分。", "成龍《我是誰》取景地 Willemswerf（Boompjes 40）：沿 Oude Haven 走約 10 分，馬斯河岸的白色大樓。　回程在 Oude Haven 河岸咖啡座坐一下。", "", "", "", "沿 Oude Haven 走到馬斯河岸，從河堤往大樓方向拍整面白牆。只看外觀，停 15 分。", [["提醒", "成龍《我是誰》取景地 Willemswerf（Boompjes 40）：沿 Oude Haven 走約 10 分，馬斯河岸的白色大樓。　回程在 Oude Haven 河岸咖啡座坐一下。"]]], ["15:00–15:45", "必看", "從Willemswerf走過去，約 10 分。", "<b>聖勞倫斯大教堂 Laurenskerk</b>　停留約 45 分。", "", "", "1449–1525 年建成，是鹿特丹唯一僅存的中世紀建築。1940 年 5 月 14 日德軍轟炸，市中心幾乎全毀，教堂只剩外牆和塔。當時有人主張拆掉，被威廉明娜女王擋下，戰後重建，成為鹿特丹重建的象徵。", "看教堂外牆上留下的戰爭痕跡，館內有「一座充滿故事的紀念建築」常設展，用 84 個故事講教堂與城市的歷史。教堂斜對面有伊拉斯謨的雕像。", "外牆的戰爭痕跡近拍，塔樓全景要退到教堂前的廣場。停 45 分含進館看常設展；遇假日活動或未開館就只拍外觀，可縮到 15 分。", []], ["16:10–17:05", "", "從聖勞倫斯大教堂 Laurenskerk走過去，約 21 分。", "<b>博物館公園 Museumpark</b>　停留約 55 分。", "", "", "", "", "草坪開闊，傍晚光線斜的時候拍周邊建築最好看。停 55 分是純散步，沒排進館。", []], ["17:15–18:15", "", "從博物館公園 Museumpark走過去，約 8 分。", "<b>CityHub 鹿特丹</b>　停留約 60 分。", "辦理入住、休息、確認晚餐。", "", "", "", "", [["行李與住宿", "辦理入住、休息、確認晚餐。"]]], ["18:30–19:30", "晚餐", "從CityHub 鹿特丹出發，2.2 公里。Google 地圖查：走路 30 分，搭車也是 30 分。", "<b>burnt.</b>　停留約 60 分。", "候選晚餐，暫以第一間規劃；確認店址、假日營業與訂位。　地址 Bergweg 333，在鹿特丹北區，不在住宿那一帶。營業時間週三至週六 12:00–22:00、週日 12:00–21:00，週一週二公休；5/5 是週三。", "", "", "", "來回要花掉約 1 小時，超過你「走路 15 分就搭車」的原則，而且搭車也省不了時間。要留就當成一趟專程，不然換一家住宿附近的。", [["要先訂", "候選晚餐，暫以第一間規劃；確認店址、假日營業與訂位。"], ["營業時間", "地址 Bergweg 333，在鹿特丹北區，不在住宿那一帶。營業時間週三至週六 12:00–22:00、週日 12:00–21:00，週一週二公休；5/5 是週三。"]]], ["19:45", "", "從burnt.回住宿，2.2 公里，約 30 分。", "<b>CityHub 鹿特丹（返回住宿）</b>　", "鹿特丹中央站前 AH to go（Stationsplein 16，每天 05:00–23:58）：買隔天（D2）早 餐和水，D2 07:10 就出門，早餐要前一晚備好；D2 在花園吃的午餐（三明治、水果、飲料） 也一起買好。　依實際晚餐地址調整步行；其他三間維持候選。", "", "", "", "", [["營業時間", "鹿特丹中央站前 AH to go（Stationsplein 16，每天 05:00–23:58）：買隔天（D2）早 餐和水，D2 07:10 就出門，早餐要前一晚備好；D2 在花園吃的午餐（三明治、水果、飲料） 也一起買好。"], ["提醒", "依實際晚餐地址調整步行；其他三間維持候選。"]]]], "meta": "Schiphol → 鹿特丹   ｜   5/5解放日；入境與行李時間不確定。晚餐多處暫列候選。", "v": 2}, {"id": "d2", "tab": "D2", "md": "5/6 四", "title": "Day 2｜花園與代爾夫特一日遊", "date": "2027/5/6（四）升天節", "rows": [["07:00 出發", "", "", "<b>CityHub 鹿特丹</b>　出發。", "中央站前 AH to go：買 D3 早餐。　出發前確認NS與Qbuzz假日行車。", "", "", "", "", [["營業時間", "中央站前 AH to go：買 D3 早餐。"], ["交通", "出發前確認NS與Qbuzz假日行車。"]]], ["07:20–07:30", "", "從CityHub 鹿特丹走過去，約 16 分。", "<b>Rotterdam Centraal</b>　停留約 10 分。", "站內找月台10分鐘。", "", "", "", "", [["交通", "站內找月台10分鐘。"]]], ["08:05–08:35", "交通", "在Rotterdam Centraal搭IC／Sprinter（NS），約 35 分，約 €9.8／人，到Leiden Centraal（萊頓中央車站）下車。", "<b>Leiden Centraal（萊頓中央車站）</b>　停留約 30 分。 ", "出站後跟著 Keukenhof 指標走到車站旁的巴士站，順利的話約 08:50 到花園。　去程多留了約 40 分鐘緩衝：排隊上車、找不到站牌、火車誤點都算在內，最晚 09:30 前到都趕得上 09:00–09:30 的入園時段。　抵達後找 854 乘車處，這 30 分鐘用於候車和排隊。　卡住的話用 Google Maps 或 9292 查「Keukenhof」。　萊頓在這天只轉車。", "", "", "", "", [["要先訂", "出站後跟著 Keukenhof 指標走到車站旁的巴士站，順利的話約 08:50 到花園。　去程多留了約 40 分鐘緩衝：排隊上車、找不到站牌、火車誤點都算在內，最晚 09:30 前到都趕得上 09:00–09:30 的入園時段。"], ["交通", "抵達後找 854 乘車處，這 30 分鐘用於候車和排隊。　卡住的話用 Google Maps 或 9292 查「Keukenhof」。"], ["提醒", "萊頓在這天只轉車。"]]], ["09:10–13:10", "必看 必拍", "在Leiden Centraal（萊頓中央車站）搭854 Keukenhof Express（Qbuzz），約 30 分，到庫肯霍夫公園 Keukenhof下車。（車種是候選，出發前用 NS App 或 9292 再查一次。）", "<b>庫肯霍夫公園 Keukenhof</b>　停留約 240 分。", "2026套票含入園，不列純交通預算。　務必提前於庫肯霍夫官網購買「萊頓出發巴士＋門票套票」（已內含 854 號巴士來回 車資＋花園門票，約 €30–40），建議出發前 2–3 個月預約（2027 年僅開放至 5/9 週日）。　門票需指定日期與入園時段，這天請選 09:00–09:30 的時段。　規劃09:30入園；5/6假日，854班次以2027公告。　午餐建議自備：前一晚在鹿特丹中央站 AH to go 買三明治、水果、飲料，帶進園區邊看花邊吃。　萬一真的卡住，直接用 Google Maps 或 9292 App 查「Keukenhof」，站務人員也會 引導排隊。　園內餐廳價位偏高、份量偏小，當備案就好。", "", "名字的意思是「廚房花園」。15 世紀這一帶是 Teylingen 城堡的狩獵場與香草菜園，供應城堡廚房，所以叫 Keukenduyn。現在的花園是 1949 年由一群球根種植與出口商設立的，用來展示外銷產品，每年只開八週。", "先走戶外花海和百年大風車觀景台（人少時拍照），人潮進來後再轉進 Willem-Alexander 室內花展館。歷史花園裡種的是栽培了四百年的老品種。", "09:30 一入園先走戶外花海和百年風車觀景台，人還少；10:30 之後人潮進來，轉室內花展館。停 4 小時含坐下來喝咖啡。", [["要先訂", "2026套票含入園，不列純交通預算。　務必提前於庫肯霍夫官網購買「萊頓出發巴士＋門票套票」（已內含 854 號巴士來回 車資＋花園門票，約 €30–40），建議出發前 2–3 個月預約（2027 年僅開放至 5/9 週日）。　門票需指定日期與入園時段，這天請選 09:00–09:30 的時段。"], ["交通", "規劃09:30入園；5/6假日，854班次以2027公告。"], ["採買", "午餐建議自備：前一晚在鹿特丹中央站 AH to go 買三明治、水果、飲料，帶進園區邊看花邊吃。"], ["備案", "萬一真的卡住，直接用 Google Maps 或 9292 App 查「Keukenhof」，站務人員也會 引導排隊。"], ["提醒", "園內餐廳價位偏高、份量偏小，當備案就好。"]]], ["14:05–14:30", "交通", "在庫肯霍夫公園 Keukenhof搭854 Keukenhof Express（Qbuzz），約 30 分，到Leiden Centraal（返程）下車。（車種是候選，出發前用 NS App 或 9292 再查一次。）", "<b>Leiden Centraal（返程）</b>　停留約 25 分。", "離園後預留25分鐘排隊；若超時，縮短Delft。", "", "", "", "", [["備案", "離園後預留25分鐘排隊；若超時，縮短Delft。"]]], ["14:55–15:00", "交通", "在Leiden Centraal（返程）搭IC／Sprinter（NS），約 21 分，約 €6.6／人，到Delft 火車站下車。", "<b>Delft 火車站</b>　停留約 5 分。", "確認是否直達；若改車需重排。　台夫特搭直達火車返回鹿特丹（約 12–15 分，單程約 €4），約 19:20 返抵飯店。", "", "", "", "", [["交通", "確認是否直達；若改車需重排。　台夫特搭直達火車返回鹿特丹（約 12–15 分，單程約 €4），約 19:20 返抵飯店。"]]], ["15:15–17:50", "必看", "從Delft 火車站走過去，約 10 分。", "<b>代爾夫特 Delft 老城（以Markt為參考）</b>　停留約 155 分。", "台夫特 Markt 廣場舊城散策（約 2 小時 15 分）：新舊教堂外觀與運河倒影，全程步行。　升天節：台夫特週四市集在 2026 年曾提前到週三，2027 年要等 4 月底看 www.delft.nl/markten-delft 公告。提前的話這天就只逛舊城，不另外補市集。", "去趣原排 14:49 到台夫特，但 854 巴士回萊頓要排隊、轉車也要時間，改成 15:15 到、17:50 離開。", "1572 年奧蘭治親王威廉（沉默者威廉）以台夫特為根據地，1584 年在 Prinsenhof 遇刺。他葬在新教堂，從此這裡成為荷蘭王室的墓所。畫家維梅爾一生幾乎都在台夫特度過，葬在舊教堂。", "Markt 廣場兩端：一頭是新教堂（威廉的陵墓在裡面），一頭是市政廳。舊教堂的塔是歪的，維梅爾葬在那裡。運河倒影是這裡最好拍的畫面。", "運河邊拍新教堂塔的倒影最好。市集 17:00 收攤、攤位 16:00 後陸續收，想拍市集要在 16:00 前；17:50 離開前的最後 50 分人已經散了，適合拍空廣場。", [["提醒", "台夫特 Markt 廣場舊城散策（約 2 小時 15 分）：新舊教堂外觀與運河倒影，全程步行。　升天節：台夫特週四市集在 2026 年曾提前到週三，2027 年要等 4 月底看 www.delft.nl/markten-delft 公告。提前的話這天就只逛舊城，不另外補市集。"]]], ["18:05–18:20", "", "從代爾夫特 Delft 老城（以Markt為參考）走過去，約 10 分。", "<b>Delft 火車站</b>　停留約 15 分。", "站內候車15分鐘。", "", "", "", "", [["交通", "站內候車15分鐘。"]]], ["18:40", "交通", "在Delft 火車站搭IC／Sprinter（NS），約 15 分，約 €4.4／人，到Rotterdam Centraal下車。", "<b>Rotterdam Centraal</b>　", "第三方普通二等參考€4.40；班次及實際票價出發前查NS。", "", "", "", "", [["交通", "第三方普通二等參考€4.40；班次及實際票價出發前查NS。"]]], ["19:00", "", "從Rotterdam Centraal走過去，約 16 分。", "<b>CityHub 鹿特丹</b>　", "返回飯店。", "", "", "", "", [["提醒", "返回飯店。"]]]], "meta": "鹿特丹 → 萊頓 → 庫肯霍夫 → 代爾夫特 → 鹿特丹   ｜   5/6耶穌升天日；854套票、假日班表、返程排隊需預留。", "v": 2}, {"id": "d3", "tab": "D3", "md": "5/7 五", "title": "Day 3｜比利時跨境一日遊", "date": "2027/5/7（五）", "rows": [["07:30 出發", "", "", "<b>CityHub 鹿特丹</b>　出發。", "中央站前 AH to go：買 D4 早餐；晚餐不想外食也可以買熟食、沙拉回飯店吃。　提早出發，避免錯過國際Saver指定車次。", "", "", "", "", [["營業時間", "中央站前 AH to go：買 D4 早餐；晚餐不想外食也可以買熟食、沙拉回飯店吃。"], ["交通", "提早出發，避免錯過國際Saver指定車次。"]]], ["07:50–08:10", "", "從CityHub 鹿特丹走過去，約 16 分。", "<b>Rotterdam Centraal</b>　停留約 20 分。", "提早20分鐘找月台；08:10為目標出發，非已確認班次。", "", "", "", "", [["交通", "提早20分鐘找月台；08:10為目標出發，非已確認班次。"]]], ["09:50–10:00", "交通", "在Rotterdam Centraal搭Eurocity Direct（NS International／SNCB），約 90 分，約 €20／人，到Bruxelles-Midi / Brussel-Zuid下車。", "<b>Bruxelles-Midi / Brussel-Zuid</b>　停留約 10 分。", "跨國列車多為對號座，提早 20 分鐘到月台，留時間找月台、核對車廂座位。　出發前 1–2 個月於 NS International 官網搶早鳥票（Eurostar 需對號，EuroCity 免對 號較彈性）。　國際列車到Midi；統一按90分鐘車程＋10分鐘彈性估計。", "", "", "", "", [["要先訂", "跨國列車多為對號座，提早 20 分鐘到月台，留時間找月台、核對車廂座位。　出發前 1–2 個月於 NS International 官網搶早鳥票（Eurostar 需對號，EuroCity 免對 號較彈性）。"], ["交通", "國際列車到Midi；統一按90分鐘車程＋10分鐘彈性估計。"]]], ["10:15", "交通", "在Bruxelles-Midi / Brussel-Zuid搭比利時區間火車（SNCB/NMBS），約 5 分，到Bruxelles-Central / Brussel-Centraal下車。", "<b>Bruxelles-Central / Brussel-Centraal</b>　", "購票時請選Brussels Central為目的地，核對當地段涵蓋；不要只買Midi後假設免費。", "", "", "", "", [["提醒", "購票時請選Brussels Central為目的地，核對當地段涵蓋；不要只買Midi後假設免費。"]]], ["10:30–12:20", "必看", "從Bruxelles-Central / Brussel-Centraal走過去，約 10 分。", "<b>比利時皇家美術博物館</b>　停留約 110 分。", "館址在藝術之丘。　確認館區、當日展覽與門票；先預留110分鐘參觀。", "", "", "古典大師館看老彼得·布勒哲爾、魯本斯；馬格利特館整館都是馬格利特。只看一館就選其中一個，兩館聯票才需要 3 小時。", "入場分時段、名額有限，先上網選時段。只看一館約 1.5 小時剛好，多出來的時間留給下午逛街。", [["提醒", "館址在藝術之丘。　確認館區、當日展覽與門票；先預留110分鐘參觀。"]]], ["12:40–13:15", "必拍", "從比利時皇家美術博物館走過去，約 15 分。", "<b>尿尿小童 Manneken Pis</b>　停留約 35 分。", "周邊可拍照、吃午餐。", "", "布魯塞爾有一家三個尿尿雕像。尿尿小童（Manneken Pis）1388 年就有噴泉紀錄，當時是石像，現在的青銅像是 1619 年 Hiëronymus Duquesnoy 做的；傳說有好幾版，最有名的是小男孩尿熄了要炸城牆的引信。1698 年起開始有人送衣服，衣櫃現在超過 900 套，旁邊 Rue du Chêne 的 Garderobe 博物館可以看。尿尿小妹（Jeanneke Pis）是 1985 年 Denis-Adrien Debouvrie 做的，1987 年揭幕，蹲在 Impasse de la Fidélité 小巷裡，從大廣場走 3 分（250 公尺），投幣捐給癌症研究。尿尿小狗（Het Zinneke）1998 年設在 Rue des Chartreux 和 Rue du Vieux Marché aux Grains 路口，從大廣場走 8 分（650 公尺）。Zinneke 原意是在 Senne 河邊流浪的雜種狗，現在用來指布魯塞爾的混雜。", "先看他今天穿什麼——一年換 20 幾套新衣。旁邊 Rue du Chêne 19 的 Garderobe 博物館展出約 150 套，想看完整收藏要去大廣場的布魯塞爾市立博物館（Maison du Roi），1965 年起街上那尊是複製品，原件收在那裡。", "先看他今天穿什麼衣服再拍。要集滿三個小童：尿尿小妹從大廣場走 3 分（250 公尺）、尿尿小狗來回約 16 分（650 公尺），看時間決定。停 35 分含周邊午餐。", [["提醒", "周邊可拍照、吃午餐。"]]], ["13:25–15:35", "必看 必拍", "從尿尿小童 Manneken Pis走過去，約 5 分。", "<b>布魯塞爾大廣場 Grand Place</b>　停留約 130 分。", "午餐與廣場自由活動。想集滿三尿尿，尿尿小妹順路（走 3 分），尿尿小狗來回約 16 分，看時間決定。", "", "1695 年 8 月法軍砲轟布魯塞爾，廣場四周的房子大半被毀，現在看到的行會屋多半是之後重建的巴洛克建築。1998 年列入世界遺產。", "正面的哥德式市政廳 15 世紀分三期蓋成，對面是 Maison du Roi（布魯塞爾市立博物館）。四周行會屋的山牆上有各行會的標誌，啤酒釀造公會那棟現在是啤酒博物館。", "要拍整面市政廳立面得退到廣場對角。停 130 分含午餐和自由活動。", [["提醒", "午餐與廣場自由活動。想集滿三尿尿，尿尿小妹順路（走 3 分），尿尿小狗來回約 16 分，看時間決定。"]]], ["15:45–16:35", "", "從布魯塞爾大廣場 Grand Place走過去，約 5 分。", "<b>聖休伯特拱廊街 Galeries Royales Saint-Hubert</b>　停留約 50 分。", "購物、咖啡。順道繞進拱廊街旁巷弄看尿尿小妹，多走 2–3 分鐘，不影響動線。", "", "1847 年 6 月 20 日由利奧波德一世揭幕，Jean-Pierre Cluysenaar 設計，200 公尺長的玻璃頂，是歐洲最早的大型室內購物拱廊之一。1896 年 3 月 1 日盧米埃兄弟的電影在這裡首映，現場有紀念牌。", "抬頭看 200 公尺長的玻璃頂，整條街靠它採光。國王廊與王后廊之間的柱廊是 Rue des Bouchers 穿過的地方。Galerie du Roi 的 Pâtisserie Meert 樓上有盧米埃兄弟首映的紀念牌。", "站在廊道中段往玻璃頂拍，200 公尺長的拱頂一次入鏡。停 50 分含買巧克力。", [["提醒", "購物、咖啡。順道繞進拱廊街旁巷弄看尿尿小妹，多走 2–3 分鐘，不影響動線。"]]], ["16:45–16:50", "", "從聖休伯特拱廊街 Galeries Royales Saint-Hubert走過去，約 5 分。", "<b>Bruxelles-Central</b>　停留約 5 分。", "確認當地列車，避免錯過國際回程。", "", "", "", "", [["提醒", "確認當地列車，避免錯過國際回程。"]]], ["17:05–17:25", "交通", "在Bruxelles-Central搭比利時區間火車（SNCB/NMBS），約 5 分，到Bruxelles-Midi / Brussel-Zuid下車。", "<b>Bruxelles-Midi / Brussel-Zuid</b>　停留約 20 分。", "預留20分鐘換乘國際列車；回程須配合實際訂票。", "", "", "", "", [["要先訂", "預留20分鐘換乘國際列車；回程須配合實際訂票。"]]], ["19:05", "交通", "在Bruxelles-Midi / Brussel-Zuid搭Eurocity Direct（NS International／SNCB），約 90 分，約 €20／人，到Rotterdam Centraal下車。", "<b>Rotterdam Centraal</b>　", "含 Midi 轉乘，實際可能更晚；想早點回就改訂更早班次。", "", "", "", "", [["交通", "含 Midi 轉乘，實際可能更晚；想早點回就改訂更早班次。"]]], ["19:25", "", "從Rotterdam Centraal走過去，約 16 分。", "<b>CityHub 鹿特丹</b>　", "回到飯店後洗衣服（預留約 1.5 小時，洗＋烘），洗掉 D1–D3 的衣服。　訂房時優先挑有房客洗衣機、烘衣機的飯店；沒有的話查附近自助洗衣店（wasserette）。　新增最後一段回住宿；可依實際抵達調整。　D6 晚上在烏特勒支再洗第二次。", "", "", "", "", [["行李與住宿", "回到飯店後洗衣服（預留約 1.5 小時，洗＋烘），洗掉 D1–D3 的衣服。　訂房時優先挑有房客洗衣機、烘衣機的飯店；沒有的話查附近自助洗衣店（wasserette）。"], ["提醒", "新增最後一段回住宿；可依實際抵達調整。　D6 晚上在烏特勒支再洗第二次。"]]]], "meta": "鹿特丹 → 布魯塞爾 → 鹿特丹   ｜   國際列車不以OVpay當跨境票；Midi與Central不同，去回程均預留換車。", "v": 2}, {"id": "d4", "tab": "D4", "md": "5/8 六", "title": "Day 4｜海牙美術館、海灘、和平宮", "date": "2027/5/8（六）", "rows": [["09:25 出發", "", "", "<b>CityHub 鹿特丹</b>　出發。", "先往中央車站，預約莫瑞泰斯11:00附近時段。　中央站前 AH to go：買 D5 早餐。", "", "", "", "", [["要先訂", "先往中央車站，預約莫瑞泰斯11:00附近時段。"], ["營業時間", "中央站前 AH to go：買 D5 早餐。"]]], ["09:45–10:00", "", "從CityHub 鹿特丹走過去，約 16 分。", "<b>Rotterdam Centraal</b>　停留約 15 分。", "預留15分鐘候車。", "", "", "", "", [["交通", "預留15分鐘候車。"]]], ["10:35", "交通", "在Rotterdam Centraal搭IC／Sprinter（NS），約 26 分，約 €6.4／人，到Den Haag Centraal（海牙中央車站）下車。", "<b>Den Haag Centraal（海牙中央車站）</b>　", "一般直達約26分鐘；第三方普通二等參考€6.40；以NS最新為準。", "", "", "", "", [["交通", "一般直達約26分鐘；第三方普通二等參考€6.40；以NS最新為準。"]]], ["10:50–12:20", "必看", "從Den Haag Centraal（海牙中央車站）走過去，約 10 分。", "<b>莫瑞泰斯皇家美術館 Mauritshuis</b>　停留約 90 分。", "在櫃台買荷蘭博物館卡 Museumkaart（€75）入場，之後國家博物館、梵谷、安妮之家都用這張卡。　週六通常10:00–18:00；建議11:00入場。　步行至莫瑞泰斯美術館（約 10–15 分，免費）。", "", "17 世紀 Johan Maurits van Nassau-Siegen 的私人宅邸，名字就是「莫瑞斯的家」，1822 年由國王威廉一世開放成博物館。他 1636–1644 年統治「荷屬巴西」，館方自己把這段殖民史列為展示的一部分。", "鎮館之寶是維梅爾《戴珍珠耳環的少女》。館區不大，1.5 小時剛好。", "館內可拍照，不能開閃光燈，也不能帶腳架和自拍棒。《戴珍珠耳環的少女》前面常要排隊。預約時段入場，館區不大，90 分剛好。", [["行李與住宿", "在櫃台買荷蘭博物館卡 Museumkaart（€75）入場，之後國家博物館、梵谷、安妮之家都用這張卡。"], ["提醒", "週六通常10:00–18:00；建議11:00入場。　步行至莫瑞泰斯美術館（約 10–15 分，免費）。"]]], ["12:30–14:00", "", "從莫瑞泰斯皇家美術館 Mauritshuis走過去，約 7 分。", "<b>德帕薩奇購物廊 De Passage</b>　停留約 90 分。", "", "", "1885 年 5 月 4 日開幕，是荷蘭現存最古老的室內購物拱廊，跟席凡寧根的 Kurhaus 同一時期蓋的。鹿特丹的拱廊早五年，但毀於二戰。", "看鑄鐵骨架和玻璃天頂，中段的圓形空間和磨石子地板是最常被拍的角落。", "中段圓形空間的玻璃天頂和磨石子地板是最常拍的角落。停 90 分含午餐。", []], ["14:10–14:30", "必拍", "從德帕薩奇購物廊 De Passage走過去，約 5 分。", "<b>Uitzichtpunt Binnenhof</b>　停留約 20 分。", "國會議事堂（Binnenhof）水池倒影，就在美術館旁。　Binnenhof整修期間實際觀景台開放狀況須查；僅按景點名估算。", "Binnenhof 整修期間觀景台開不開要查。去趣原排 14:26，改成 14:10，把時間讓給後面的和平宮。", "這一區從 13 世紀荷蘭伯爵的狩獵行館發展起來，騎士廳 Ridderzaal 約 1290 年完成，現在是國會所在地。2021 年起整修，預計做到 2028 年，內部不開放。", "從 Hofvijver 水池這一側拍騎士廳 Ridderzaal 的倒影。整修期間內部不開放，水池邊的角度不受影響。", "從 Hofvijver 水池這一側拍騎士廳的倒影。整修期間內部不開放，水池邊的角度不受影響。停 20 分純拍照。", [["提醒", "國會議事堂（Binnenhof）水池倒影，就在美術館旁。　Binnenhof整修期間實際觀景台開放狀況須查；僅按景點名估算。"]]], ["15:05–15:40", "必看", "在Uitzichtpunt Binnenhof搭先走一段，再搭 電車1（HTM），約 25 分，到席凡寧根海灘 Scheveningen（Kurhaus）下車。（車種是候選，出發前用 NS App 或 9292 再查一次。）", "<b>席凡寧根海灘 Scheveningen（Kurhaus）</b>　停留約 35 分。", "從 Binnenhof 走到 Kneuterdijk 電車站，搭 1 號電車到 Kurhaus 站下車。　上車站和車程出發前用 9292 App 再查一次，確認有沒有施工改道。　感應刷卡約 €2–3；2027 基本費 €1.21＋每公里 €0.210，實收待查。　晚餐可在海灘邊吃炸魚（Kibbeling）或回鹿特丹再吃。", "", "Kurhaus 是 1885 年德國建築師 Henkenhaf 與 Ebert 蓋的海濱大飯店。當年富商與德國貴族來這裡聽音樂會，夏天從露台走上棧橋。", "Kurhaus 飯店正面、碼頭棧橋 De Pier、沙灘看北海。5 月日落約 21:00 後，天色還亮。", "停 35 分只夠走到棧橋口拍一張再回頭。想在沙灘待久一點，就把和平宮改成純外觀、晚點再去。5 月日落約 21:00 後，這個時段天還很亮。", [["交通", "從 Binnenhof 走到 Kneuterdijk 電車站，搭 1 號電車到 Kurhaus 站下車。　上車站和車程出發前用 9292 App 再查一次，確認有沒有施工改道。　感應刷卡約 €2–3；2027 基本費 €1.21＋每公里 €0.210，實收待查。"], ["提醒", "晚餐可在海灘邊吃炸魚（Kibbeling）或回鹿特丹再吃。"]]], ["16:10–16:30", "必拍", "在席凡寧根海灘 Scheveningen（Kurhaus）搭先走一段，再搭 電車1（HTM），約 20 分，到和平宮 Vredespaleis下車。（車種是候選，出發前用 NS App 或 9292 再查一次。）", "<b>和平宮 Vredespaleis</b>　停留約 20 分。", "和平宮裡面的導覽要預約，這趟不進去。　通常訪客中心16:00關門，此案僅外觀；若想入館，把海灘縮短／提前至15:40抵達。　2027基本費€1.21＋€0.210/km，實收待查。", "和平宮訪客中心通常 16:00 關門，去趣原排 16:35 到就來不及，改成 16:10，而且只看外觀。想進去要把海灘縮短、15:40 前到。", "1899 年海牙和平會議設立常設仲裁法院後，鋼鐵大王 Andrew Carnegie 捐了 150 萬美元蓋這棟樓，1907–1913 年興建，1913 年 8 月 28 日由威廉明娜女王與 Carnegie 一起揭幕。現在是聯合國國際法院所在地。", "大門外拍建築外觀，門口前有 2002 年設的永恆和平火焰。訪客中心有 Carnegie 的胸像與最初的設計圖。", "只在大門外拍外觀，門口有 2002 年設的永恆和平火焰。停 20 分；要進訪客中心得 15:40 前到，因為通常 16:00 關門。", [["要先訂", "和平宮裡面的導覽要預約，這趟不進去。"], ["營業時間", "通常訪客中心16:00關門，此案僅外觀；若想入館，把海灘縮短／提前至15:40抵達。"], ["交通", "2027基本費€1.21＋€0.210/km，實收待查。"]]], ["17:05–17:15", "交通", "在和平宮 Vredespaleis搭先走一段，再搭 HTM 電車／公車（依9292）（HTM），約 25 分，到Den Haag Centraal下車。", "<b>Den Haag Centraal</b>　停留約 10 分。", "2027基本費€1.21＋€0.210/km，實收待查。　從和平宮回海牙中央站；臨時改走路約30–35分鐘。", "", "", "", "", [["交通", "2027基本費€1.21＋€0.210/km，實收待查。"], ["提醒", "從和平宮回海牙中央站；臨時改走路約30–35分鐘。"]]], ["17:50", "交通", "在Den Haag Centraal搭IC／Sprinter（NS），約 26 分，約 €6.4／人，到Rotterdam Centraal下車。", "<b>Rotterdam Centraal</b>　", "第三方普通二等參考€6.40，以NS最新為準。", "", "", "", "", [["交通", "第三方普通二等參考€6.40，以NS最新為準。"]]], ["18:10–18:40", "超市", "從Rotterdam Centraal走過去，約 15 分。", "<b>AH Westblaak</b>　停留約 30 分。", "超市採買；確認分店及週六營業。", "", "", "", "", [["營業時間", "超市採買；確認分店及週六營業。"]]], ["18:50", "", "從AH Westblaak走過去，約 5 分。", "<b>CityHub 鹿特丹</b>　", "返回住宿。", "", "", "", "", [["提醒", "返回住宿。"]]]], "meta": "鹿特丹 → 海牙 → 席凡寧根 → 鹿特丹   ｜   和平宮訪客中心通常16:00閉館；原16:35抵達過晚，建議提早或僅外觀。", "v": 2}, {"id": "d5", "tab": "D5", "md": "5/9 日", "title": "Day 5｜換住宿、雙博物館、老城與運河", "date": "2027/5/9（日）換宿日", "rows": [["06:30 出發", "", "", "<b>CityHub 鹿特丹</b>　出發。", "提早退房；行李整理前一晚完成。", "", "", "", "", [["行李與住宿", "提早退房；行李整理前一晚完成。"]]], ["06:55–07:10", "", "從CityHub 鹿特丹走過去，約 16 分。", "<b>Rotterdam Centraal</b>　停留約 15 分。", "有行李，站內預留15分鐘。", "", "", "", "", [["行李與住宿", "有行李，站內預留15分鐘。"]]], ["07:55", "交通", "在Rotterdam Centraal搭IC／Sprinter（NS），約 37 分，約 €13.8／人，到Utrecht Centraal下車。", "<b>Utrecht Centraal</b>　", "最快約37分鐘；第三方普通二等參考€13.80（NS反向參考相同），週日班表待核。", "", "", "", "", [["交通", "最快約37分鐘；第三方普通二等參考€13.80（NS反向參考相同），週日班表待核。"]]], ["08:15–08:35", "", "從Utrecht Centraal走過去，約 12 分。", "<b>烏特勒支中心 Stayokay 青旅</b>　停留約 20 分。", "烏特勒支中央車站 Albert Heijn（Stationsplein 24，平日約 07:00–22:00、週六 08:00–22:00、週日 10:00–22:00）：買 D6 早餐。　D6 06:15 出門，超市還沒開，一定要前一晚買。　到烏特勒支飯店先寄放行李（入住時間前多數飯店可免費寄放），再回中央車站。　訂房前先確認可以提前寄放、深夜回來怎麼入住。　挑離車站走路 10–15 分內的最省事，帶行李不要走太遠。", "", "", "", "", [["採買", "烏特勒支中央車站 Albert Heijn（Stationsplein 24，平日約 07:00–22:00、週六 08:00–22:00、週日 10:00–22:00）：買 D6 早餐。　D6 06:15 出門，超市還沒開，一定要前一晚買。"], ["行李與住宿", "到烏特勒支飯店先寄放行李（入住時間前多數飯店可免費寄放），再回中央車站。　訂房前先確認可以提前寄放、深夜回來怎麼入住。　挑離車站走路 10–15 分內的最省事，帶行李不要走太遠。"]]], ["08:55–09:05", "", "從烏特勒支中心 Stayokay 青旅走過去，約 12 分。", "<b>Utrecht Centraal</b>　停留約 10 分。", "行李已寄放才離開；若不行，預留車站寄物時間。", "", "", "", "", [["行李與住宿", "行李已寄放才離開；若不行，預留車站寄物時間。"]]], ["09:40", "交通", "在Utrecht Centraal搭IC／Sprinter（NS），約 26 分，約 €10／人，到Amsterdam Centraal（阿姆斯特丹中央車站）下車。", "<b>Amsterdam Centraal（阿姆斯特丹中央車站）</b>　", "直達IC約26分鐘；第三方普通二等參考€10.00；出發時點非已確認車次。", "", "", "", "", [["交通", "直達IC約26分鐘；第三方普通二等參考€10.00；出發時點非已確認車次。"]]], ["10:15–12:35", "必看", "在Amsterdam Centraal（阿姆斯特丹中央車站）搭GVB 電車2＋步行（GVB），約 25 分，到荷蘭國家博物館 Rijksmuseum下車。（車種是候選，出發前用 NS App 或 9292 再查一次。）", "<b>荷蘭國家博物館 Rijksmuseum</b>　停留約 140 分。", "建議10:30入館、預約時段。　中央車站搭往Museumplein方向電車2等；確認站點。　2027基本費€1.21＋€0.227/km，實收待查。", "", "1798 年成立，1808 年搬到阿姆斯特丹，《夜巡》那時就進了收藏。現在這棟是 Pierre Cuypers 設計，蓋了十年，1885 年 7 月 13 日開幕；1906 年還為《夜巡》專門改建一個展廳。", "二樓榮譽廊（Gallery of Honour）走到底就是《夜巡》，沿路有維梅爾《倒牛奶的女僕》和德·霍赫。時間有限就只走這一條。", "持票可在館內拍照，不能用腳架、不能額外打光。《夜巡》前人最多。140 分只夠走重點，先看《夜巡》和《倒牛奶的女僕》。", [["要先訂", "建議10:30入館、預約時段。"], ["交通", "中央車站搭往Museumplein方向電車2等；確認站點。　2027基本費€1.21＋€0.227/km，實收待查。"]]], ["12:45–14:45", "必看", "從荷蘭國家博物館 Rijksmuseum走過去，約 5 分。", "<b>梵谷博物館 Van Gogh Museum</b>　停留約 120 分。", "建議13:00預約；2027年5月一般09:00–18:00；時間含安檢、參觀。", "", "全世界最大的梵谷收藏，200 多幅油畫，依他的生平與畫風轉變排序展出。", "依他的生平排序展出，看得到畫風怎麼一路變。《向日葵》、《杏花》是必看。", "官網規定：可以拍照，但不能用閃光燈、燈具、腳架或自拍棒，也不能錄影。停 120 分。", [["要先訂", "建議13:00預約；2027年5月一般09:00–18:00；時間含安檢、參觀。"]]], ["15:15–15:40", "交通", "從梵谷博物館走 2 分（150 公尺）到 Museumplein 電車站，搭電車 24 往 Centraal Station 方向，9 分、5 站，在 Paleisstraat 下車，再走 3 分（250 公尺）。全程約 14 分，每 5 分一班，GVB 刷卡。", "<b>Van Stapele Koekmakerij（提前）</b>　停留約 25 分。", "10:00 營業，16:00 前保證有餅乾。　Excel 原本排「步行 25 分」，Google 地圖實測走路要 29 分（2.1 公里），超過 15 分，改搭電車。　留 25 分鐘排隊購買。", "", "", "", "", [["營業時間", "10:00 營業，16:00 前保證有餅乾。"], ["交通", "Excel 原本排「步行 25 分」，Google 地圖實測走路要 29 分（2.1 公里），超過 15 分，改搭電車。"], ["提醒", "留 25 分鐘排隊購買。"]]], ["15:55–16:35", "", "從Van Stapele Koekmakerij（提前）走過去，約 10 分。", "<b>九街 De Negen Straatjes</b>　停留約 40 分。", "必吃薯條 Vleminckx（Voetboogstraat 33）順路：從餅乾店走 8 分先到這裡，再走 8 分進九街，比直接走只多約 6 分。只能外帶、常排隊，招牌是 patatje oorlog（美乃滋＋沙嗲醬＋生洋蔥）。　逛街時間縮短，視博物館結束時間彈性調整。", "", "", "", "九條小街整區都是店，邊走邊拍。停 40 分只逛得完兩三條，挑有興趣的走。", [["提醒", "必吃薯條 Vleminckx（Voetboogstraat 33）順路：從餅乾店走 8 分先到這裡，再走 8 分進九街，比直接走只多約 6 分。只能外帶、常排隊，招牌是 patatje oorlog（美乃滋＋沙嗲醬＋生洋蔥）。　逛街時間縮短，視博物館結束時間彈性調整。"]]], ["16:50–17:05", "必拍", "從九街 De Negen Straatjes走過去，約 10 分。", "<b>阿姆斯特丹王宮 Koninklijk Paleis</b>　停留約 15 分。", "僅安排外觀；如欲室內參觀，建議另挪至Day6並預約。", "", "1648 年動工，1655 年 7 月 29 日以市政廳身分啟用，是黃金時代最氣派的建築，當時被稱為「世界第八奇觀」，內部裝飾有 Rembrandt 的學生 Govert Flinck、Ferdinand Bol 參與。1808 年拿破崙的弟弟路易·波拿巴把它改成王宮。", "主看市民大廳（Burgerzaal），地板鑲著當時的世界地圖。牆上的畫出自林布蘭的學生 Govert Flinck、Ferdinand Bol 之手。", "從水壩廣場對面往回拍，才裝得下整面正立面。停 15 分只看外觀。", [["要先訂", "僅安排外觀；如欲室內參觀，建議另挪至Day6並預約。"]]], ["17:10–17:30", "必拍", "從阿姆斯特丹王宮 Koninklijk Paleis走過去，約 2 分。", "<b>水壩廣場 Dam Square</b>　停留約 20 分。", "與王宮相鄰。", "", "1270 年左右阿姆斯特丹就是在這裡建城的，Dam 就是「水壩」。廣場另一邊是戰爭紀念碑。", "王宮、新教堂和戰爭紀念碑圍著同一個廣場，站中間一次拍完。", "站廣場中央往王宮和新教堂方向拍。停 20 分。", [["提醒", "與王宮相鄰。"]]], ["17:50–19:05", "必看", "從水壩廣場 Dam Square走過去，約 15 分。", "<b>LOVERS Canal Cruises（中央車站碼頭）</b>　停留約 75 分。", "運河遊船（預約 18:05 班次，約 1 小時，約 €18–22／人），選約旦區或中央車站附近上船的公司。　Tony's Chocolonely 旗艦店（Oudebrugsteeg 15）就在水壩廣場到碼頭的路上：水壩廣場走 5 分到店，再走 6 分到碼頭。　建議 18:05 出航，提前 15 分鐘報到，航程 60 分鐘。", "", "", "", "官網建議先上網訂，碼頭也可以現場買；開船前 15 分鐘報到。碼頭在中央車站正對面 Prins Hendrikkade 25。船程 1 小時，坐靠窗邊拍運河屋。", [["要先訂", "運河遊船（預約 18:05 班次，約 1 小時，約 €18–22／人），選約旦區或中央車站附近上船的公司。"], ["提醒", "Tony's Chocolonely 旗艦店（Oudebrugsteeg 15）就在水壩廣場到碼頭的路上：水壩廣場走 5 分到店，再走 6 分到碼頭。　建議 18:05 出航，提前 15 分鐘報到，航程 60 分鐘。"]]], ["19:30–20:15", "晚餐", "從LOVERS Canal Cruises（中央車站碼頭）走過去，約 20 分。", "<b>Café Sonneveld</b>　停留約 45 分。", "已壓縮用餐；若有安妮之家固定票，先依票時調整。", "", "", "", "", [["提醒", "已壓縮用餐；若有安妮之家固定票，先依票時調整。"]]], ["20:25–21:40", "必看", "從Café Sonneveld走過去，約 5 分。", "<b>安妮之家 Anne Frank Huis</b>　停留約 75 分。", "安妮之家（預約 20:30 場次，約 1.5 小時，中文語音導覽）。　假設20:30時段可訂，未確認5/9夜間開放；預約不到移到Day6；六週前週二荷蘭10點放票。　搭電車到 Westermarkt（安妮之家旁，約 15–20 分，約 €2）。　無現場售票，每週二荷蘭時間 10:00（台灣 16:00）開放六週後的票。", "", "Prinsengracht 263 是 17 世紀的運河屋，後屋（Achterhuis）建於 1739 年。1940 年 12 月奧托·法蘭克把公司登記在這裡，1942 年 7 月 6 日一家人躲進後屋，前後共 8 人藏了兩年多。1945 年 6 月只有奧托從奧斯威辛回來。1957 年屋主把房子捐出，1960 年 5 月 3 日開放為博物館；依奧托的要求，後屋維持空的，不放家具。", "書櫃後面的隱藏入口、安妮的房間（牆上還留著她貼的明信片與照片），以及她的日記本本體。後屋刻意不放家具。", "館內全程禁止拍照和錄影，這是官方參觀條款寫的。票只能在官網線上買、指定時段，現場不售票；每週二阿姆斯特丹時間 10:00 開賣六週後那一週的票，旺季幾分鐘就完售。停 75 分。", [["要先訂", "安妮之家（預約 20:30 場次，約 1.5 小時，中文語音導覽）。　假設20:30時段可訂，未確認5/9夜間開放；預約不到移到Day6；六週前週二荷蘭10點放票。"], ["交通", "搭電車到 Westermarkt（安妮之家旁，約 15–20 分，約 €2）。"], ["提醒", "無現場售票，每週二荷蘭時間 10:00（台灣 16:00）開放六週後的票。"]]], ["21:45–21:55", "必拍", "從安妮之家 Anne Frank Huis走過去，約 2 分。", "<b>西教堂 Westerkerk</b>　停留約 10 分。", "僅外觀，深夜不假設可入內。", "", "", "就在安妮之家旁邊，走 1 分鐘。塔是阿姆斯特丹最高的教堂塔，晚上只看外觀。", "從 Prinsengracht 運河對岸拍塔樓。安妮之家出來順路，停 10 分。", [["提醒", "僅外觀，深夜不假設可入內。"]]], ["22:20–22:35", "", "從西教堂 Westerkerk走過去，約 20 分。", "<b>AH to go（Amsterdam Centraal站內／附近）</b>　停留約 15 分。", "選中央車站分店，出發前確認營業時間。", "", "", "", "", [["營業時間", "選中央車站分店，出發前確認營業時間。"]]], ["22:40–22:55", "", "從AH to go（Amsterdam Centraal站內／附近）走過去，約 3 分。", "<b>Amsterdam Centraal</b>　停留約 15 分。", "預留15分鐘候車；避免依賴末班。", "", "", "", "", [["交通", "預留15分鐘候車；避免依賴末班。"]]], ["23:30", "交通", "在Amsterdam Centraal搭IC／Sprinter（NS），約 26 分，約 €10／人，到Utrecht Centraal下車。", "<b>Utrecht Centraal</b>　", "約26分鐘，第三方普通二等參考€10.00；晚間班次／工程依NS當天確認。", "", "", "", "", [["交通", "約26分鐘，第三方普通二等參考€10.00；晚間班次／工程依NS當天確認。"]]], ["23:50", "", "從Utrecht Centraal走過去，約 12 分。", "<b>烏特勒支中心 Stayokay 青旅</b>　", "23:50 前回住宿，先跟青旅確認深夜入住方式。", "", "", "", "", [["行李與住宿", "23:50 前回住宿，先跟青旅確認深夜入住方式。"]]]], "meta": "鹿特丹 → 烏特勒支 → 阿姆斯特丹 → 烏特勒支   ｜   原鹿特丹07:30→青旅07:50不可能；餅乾店22:22已關，調至下午；王宮、西教堂規劃外觀。", "v": 2}, {"id": "d6", "tab": "D6", "md": "5/10 一", "title": "Day 6｜KKday 桑斯安斯風車村＋羊角村一日遊", "date": "2027/5/10（一）", "rows": [["06:15 出發", "交通", "從 Stayokay 步行到 Utrecht Centraal（純通勤約 12–15 分），06:30 到站、預留 10 分找月台。", "", "", "", "", "", "", []], ["06:40–07:15", "交通", "NS 直達 IC 到 Amsterdam Centraal（約 26 分，約 €10／人），07:15 前到。不用帶行李。", "", "", "", "", "", "", []], ["07:15–07:30", "交通", "從 Amsterdam Centraal 下車後，跟著 IJ 側（IJzijde）的出口指標走出站，集合點在車站東北側、渡輪碼頭那一帶的 De Ruijterkade 路邊，走約 5 分。在 Google 地圖直接搜「K7 Travel day tour meeting point」導航最準。", "<b>K7 Travel 集合點（De Ruijterkade）</b>　停留約 15 分。", "集合點全名：K7 Travel Amsterdam: Day Tour Meeting Point（中心火車站集合地點 K7 Travel Meeting Point）。", "", "", "", "現場找車身有橘色「K7 Travel」標誌的車，或穿橘色 K7 Travel 衣服的工作人員。07:45 集合、08:00 發車，業者要求提早 15 分鐘到；遲到或沒到不退費。07:15 到站就有 30 分鐘緩衝。", [["交通", "集合點全名：K7 Travel Amsterdam: Day Tour Meeting Point（中心火車站集合地點 K7 Travel Meeting Point）。"]]], ["07:45–約 18:00", "必看 必拍 午餐", "", "KKday 套裝一日遊（中文導覽，含餐與羊角村遊船門票）：桑斯安斯風車村 → 贊丹樂高小鎮 → 午餐 → 羊角村遊船 1 小時 → 返回阿姆斯特丹，全程約 10 小時，約 18:00 回到。", "訂購前確認 5/10 有出團。　集合 07:45–08:00，08:00 發車。", "", "桑斯安斯風車村：18–19 世紀 Zaan 河畔曾有約 600 座風車。1961–1974 年把整個區域的老房子和風車搬到這裡，成為一個還有人住的保存區，最老的房子蓋於 1623 年。羊角村：村子蓋在泥炭島上，老村區沒有道路，東西全靠運河運送，所以被叫「北方威尼斯」。", "桑斯安斯：進得去的風車可以看到裡面整套木齒輪在轉，油車 De Bonte Hen 是原地保留的那座；村裡還有木鞋和起司工坊。羊角村：重點是坐船穿過運河，看茅草屋頂的農舍和一座座小木橋。", "兩個點的停留時間都由導遊控，自己能決定的只有拍哪裡。風車村的風車沿河排開，走到河邊回頭拍整排。羊角村遊船 1 小時全程在船上，手機最好綁繩或收好。", [["提醒", "訂購前確認 5/10 有出團。　集合 07:45–08:00，08:00 發車。"]]], ["約 18:00", "交通", "遊覽車回到 De Ruijterkade 的同一個集合點，從那裡走約 5 分回中央車站。", "", "", "", "", "", "", []], ["18:30", "交通", "搭直達火車返回烏特勒支，約 19:00 到。", "", "", "", "", "", "", []], ["19:15–20:30", "晚餐", "", "烏特勒支飯店周邊或舊城。順便在中央站 AH 買 D7 早餐。", "", "", "", "", "", []], ["20:30–22:00", "洗衣", "", "第二次洗衣（約 1.5 小時），洗 D4–D6 的衣服。", "", "", "", "", "", []]], "meta": "步行約 3–4 公里，多數時間搭遊覽車與遊船。", "v": 2}, {"id": "d7", "tab": "D7", "md": "5/11 二", "title": "Day 7｜市中心、塔樓、中央博物館與購物", "date": "2027/5/11（二）", "rows": [["10:00 出發", "", "", "<b>烏特勒支中心 Stayokay 青旅</b>　出發。", "烏特勒支中央站 Albert Heijn（有自助結帳）：買 D8 早餐，06:15 出門前吃或帶到機場吃。　住宿在Neude廣場附近。", "", "", "", "", [["採買", "烏特勒支中央站 Albert Heijn（有自助結帳）：買 D8 早餐，06:15 出門前吃或帶到機場吃。"], ["提醒", "住宿在Neude廣場附近。"]]], ["10:10–10:40", "", "從烏特勒支中心 Stayokay 青旅走過去，約 7 分。", "<b>聖馬丁主教座堂 Domkerk</b>　停留約 30 分。", "確認週二開放時間；若未開則外觀。", "", "原本是荷蘭最大的教堂，1674 年龍捲風吹垮中殿後沒有重建，所以現在教堂和鐘塔中間空了一塊。", "中殿沒了，所以從教堂看向鐘塔中間是一片空地——那就是 1674 年被吹垮的位置。教堂後面有安靜的迴廊庭園。", "塔和教堂中間隔著廣場（1674 年颶風吹倒中殿之後就分開了），從 Domplein 要退到底才裝得下 112 公尺的塔。停 30 分。", [["營業時間", "確認週二開放時間；若未開則外觀。"]]], ["10:50–12:00", "必看", "從聖馬丁主教座堂 Domkerk走過去，約 2 分。", "<b>烏德勒支聖馬丁主教座堂塔樓 Dom Tower</b>　停留約 70 分。", "Dom 鐘塔登塔（465 階，週二 10:00–17:00，建議先預約）。　票價、是否只能跟導覽上塔，出發前看官網。　先到 Domplein 9 報到，安排 11:00 導覽，至少留 60 分鐘。　從 Dom 鐘塔步行到音樂博物館（Steenweg 6，約 5–10 分）。", "去趣只給塔樓 15 分鐘，但登塔是導覽制、465 階，至少要 60 分鐘。改成 10:50–12:00，後面整個下午往後推。", "塔 1382 年完工，現在 112.5 公尺，是荷蘭最高的教堂塔。1674 年 8 月 1 日一場龍捲風把還沒完工的中殿吹垮，塔卻毫髮無傷，從此塔和教堂分開站到今天——你站的那片廣場，就是中殿的舊址。塔的位置也是將近 2000 年前烏特勒支建城的地方。", "465 階登頂可俯瞰全城，晴天看得到阿姆斯特丹方向。導覽會帶你看鐘樓的大鐘。", "只能跟著導覽上塔，約 1 小時，在 Domplein 9 的遊客中心集合，共 465 階。塔內不能帶背包，現場有免費置物櫃。成人 €13.50，線上先訂或在遊客中心買。", [["要先訂", "Dom 鐘塔登塔（465 階，週二 10:00–17:00，建議先預約）。"], ["交通", "票價、是否只能跟導覽上塔，出發前看官網。"], ["提醒", "先到 Domplein 9 報到，安排 11:00 導覽，至少留 60 分鐘。　從 Dom 鐘塔步行到音樂博物館（Steenweg 6，約 5–10 分）。"]]], ["12:10–12:20", "必拍", "從烏德勒支聖馬丁主教座堂塔樓 Dom Tower走過去，約 5 分。", "<b>迪克・布魯納與米飛兔雕像</b>　停留約 10 分。", "", "", "", "", "雕像不高，蹲下來平視拍比較像繪本裡的樣子。停 10 分。", []], ["12:30–12:45", "", "從迪克・布魯納與米飛兔雕像走過去，約 5 分。", "<b>Groeten uit Utrecht</b>　停留約 15 分。", "", "", "", "", "", []], ["12:55–13:30", "午餐", "從Groeten uit Utrecht走過去，約 5 分。", "<b>Bond en Smolders</b>　停留約 35 分。", "麵包、午餐／點心。", "", "", "", "", [["提醒", "麵包、午餐／點心。"]]], ["13:50–15:20", "必看", "從Bond en Smolders走過去，約 15 分。", "<b>中央博物館 Centraal Museum</b>　停留約 90 分。", "週二通常11–17；建議至少90分鐘；米飛兔博物館不自動包含。", "", "米飛兔（Nijntje）是烏特勒支人 Dick Bruna 畫的，館內復原了他的工作室，放著原本的家具與工具。市區還有米飛兔造型的紅綠燈。", "Dick Bruna 的工作室復原區，擺著他原本的家具和工具；另有 Dom 鐘塔的歷史模型收藏。", "持荷蘭博物館卡免費入場（成人原價 €17.50）。停 90 分。", [["提醒", "週二通常11–17；建議至少90分鐘；米飛兔博物館不自動包含。"]]], ["15:40–16:00", "必吃", "從中央博物館 Centraal Museum走過去，約 15 分。", "<b>Mister NATA</b>　停留約 20 分。", "依指定分店查地址及營業。", "", "", "", "", [["營業時間", "依指定分店查地址及營業。"]]], ["16:20–17:05", "晚餐", "從Mister NATA走過去，約 15 分。", "<b>Pizzeria Santa Lucia</b>　停留約 45 分。", "用餐時段估算，出發前確認是否營業。", "", "", "", "", [["營業時間", "用餐時段估算，出發前確認是否營業。"]]], ["17:20–17:45", "", "從Pizzeria Santa Lucia走過去，約 10 分。", "<b>HEMA</b>　停留約 25 分。", "以市中心店為準。", "", "", "", "", [["提醒", "以市中心店為準。"]]], ["18:00–18:50", "", "從HEMA走過去，約 10 分。", "<b>Hoog Catharijne 購物中心</b>　停留約 50 分。", "核對週二店家各別營業時間。", "", "", "", "", [["營業時間", "核對週二店家各別營業時間。"]]], ["19:05–19:15", "必拍", "從Hoog Catharijne 購物中心走過去，約 10 分。", "<b>米飛兔交通號誌</b>　停留約 10 分。", "拍照點。", "", "", "", "要等燈號跳成米飛兔的圖案才拍得到，站在路口對面等。停 10 分。", [["提醒", "拍照點。"]]], ["19:30–20:05", "晚餐", "從米飛兔交通號誌走過去，約 10 分。", "<b>Dapp Frietwinkel Utrecht</b>　停留約 35 分。", "晚餐或點心；營業時間再查。", "", "", "", "", [["營業時間", "晚餐或點心；營業時間再查。"]]], ["20:20", "", "從Dapp Frietwinkel Utrecht走過去，約 10 分。", "<b>烏特勒支中心 Stayokay 青旅</b>　", "整理行李，隔天早起。", "", "", "", "", [["行李與住宿", "整理行李，隔天早起。"]]]], "meta": "烏特勒支市區   ｜   以步行為主；塔樓原20分鐘不足，改約60分鐘；部分店家分店／位置需確認。", "v": 2}, {"id": "d8", "tab": "D8", "md": "5/12 三", "title": "Day 8｜退房、直達機場、11:00返程航班", "date": "2027/5/12（三）", "rows": [["06:15 出發", "", "", "<b>烏特勒支中心 Stayokay 青旅</b>　出發。", "前一晚確認退房方式、行李、航空公司航廈及報到截止。", "", "", "", "", [["行李與住宿", "前一晚確認退房方式、行李、航空公司航廈及報到截止。"]]], ["06:40–06:55", "", "從烏特勒支中心 Stayokay 青旅走過去，約 15 分。", "<b>Utrecht Centraal</b>　停留約 15 分。", "拖行李步行，預留15分鐘找月台＋等車。", "", "", "", "", [["行李與住宿", "拖行李步行，預留15分鐘找月台＋等車。"]]], ["07:35", "交通", "在Utrecht Centraal搭IC／Sprinter（NS），約 34 分，約 €11.6／人，到Schiphol Airport 火車站下車。", "<b>Schiphol Airport 火車站</b>　", "選直達IC；目標07:35火車站抵達。　遇施工延誤換更早列車／計程車備案。", "", "", "", "", [["交通", "選直達IC；目標07:35火車站抵達。"], ["提醒", "遇施工延誤換更早列車／計程車備案。"]]], ["07:50–10:15", "", "從Schiphol Airport 火車站走過去，約 10 分。", "<b>Schiphol 出境大廳（報到／安檢）</b>　停留約 145 分。", "至少以08:00前到航廈為目標；07:50距11:00仍有190分鐘，航空公司要求優先。", "", "", "", "", [["提醒", "至少以08:00前到航廈為目標；07:50距11:00仍有190分鐘，航空公司要求優先。"]]], ["10:30–11:00", "", "從Schiphol 出境大廳（報到／安檢）走過去，約 10 分。", "<b>登機門／航班起飛（固定11:00）</b>　停留約 30 分。", "依航空公司登機時刻提前；11:00是航班起飛，不是報到時間。", "", "", "", "", [["提醒", "依航空公司登機時刻提前；11:00是航班起飛，不是報到時間。"]]]], "meta": "烏特勒支 → Schiphol 機場   ｜   截圖尚無安排；按已提供航班時間倒推，建議07:50到航廈，最遲目標08:00。", "v": 2}];
+var TRANS={"d1": [["史基浦機場", "鹿特丹中央站", "10:30", "11:10", "Intercity Direct（候選）", "NS", 27, 19.6]], "d2": [["鹿特丹中央站", "萊頓中央站", "07:30", "08:05", "IC／Sprinter", "NS", 35, 9.8], ["萊頓中央站", "庫肯霍夫", "08:35", "09:10", "854 Keukenhof Express（候選）", "Qbuzz", 30, ""], ["庫肯霍夫", "萊頓中央站", "13:10", "14:05", "854 Keukenhof Express（候選）", "Qbuzz", 30, ""], ["萊頓中央站", "台夫特車站", "14:30", "14:55", "IC／Sprinter", "NS", 21, 6.6], ["台夫特車站", "鹿特丹中央站", "18:20", "18:40", "IC／Sprinter", "NS", 15, 4.4]], "d3": [["鹿特丹中央站", "布魯塞爾 Midi 站", "08:10", "09:50", "Eurocity Direct", "NS International／SNCB", 90, 20], ["布魯塞爾 Midi 站", "布魯塞爾 Central 站", "10:00", "10:15", "比利時區間火車", "SNCB/NMBS", 5, ""], ["布魯塞爾 Central 站", "布魯塞爾 Midi 站", "16:50", "17:05", "比利時區間火車", "SNCB/NMBS", 5, ""], ["布魯塞爾 Midi 站", "鹿特丹中央站", "17:25", "19:05", "Eurocity Direct", "NS International／SNCB", 90, 20]], "d4": [["鹿特丹中央站", "海牙中央站", "10:00", "10:35", "IC／Sprinter", "NS", 26, 6.4], ["Binnenhof 觀景點", "席凡寧根 Kurhaus", "14:30", "15:05", "步行＋電車1（候選）", "HTM", 25, ""], ["席凡寧根 Kurhaus", "和平宮", "15:40", "16:10", "步行＋電車1（候選）", "HTM", 20, ""], ["和平宮", "海牙中央站", "16:30", "17:05", "步行＋HTM 電車／公車（依9292）", "HTM", 25, ""], ["海牙中央站", "鹿特丹中央站", "17:15", "17:50", "IC／Sprinter", "NS", 26, 6.4]], "d5": [["鹿特丹中央站", "烏特勒支中央站", "07:10", "07:55", "IC／Sprinter", "NS", 37, 13.8], ["烏特勒支中央站", "阿姆斯特丹中央站", "09:05", "09:40", "IC／Sprinter", "NS", 26, 10], ["阿姆斯特丹中央站", "國家博物館", "09:40", "10:15", "GVB 電車2（候選）＋步行", "GVB", 25, ""], ["阿姆斯特丹中央站", "烏特勒支中央站", "22:55", "23:30", "IC／Sprinter", "NS", 26, 10]], "d7": [], "d8": [["烏特勒支中央站", "史基浦機場", "06:55", "07:35", "IC／Sprinter", "NS", 34, 11.6]], "d6": [["烏特勒支中央站", "阿姆斯特丹中央站", "06:40", "07:15", "IC／Sprinter 直達", "NS", 26, 10], ["阿姆斯特丹中央站北側集合點", "桑斯安斯風車村、羊角村（回程）", "07:45", "約 18:00", "KKday 遊覽車", "KKday", "", ""], ["阿姆斯特丹中央站", "烏特勒支中央站", "約 18:30", "約 19:00", "IC／Sprinter 直達", "NS", 26, 10]]};
+var OLD={};
+var DNOTE={"d1": "剛下長途飛機，這天以休息、消時差為主。拱廊市場和方塊屋在同一街區，走路就到；下午不排行程。當天是荷蘭解放日（Bevrijdingsdag）。", "d2": "花園排上午。這天是升天節，花園整天人多，最擠的是 10:30–14:00，09:00 入園可以先拍戶外花海；去程多抓了 40 分鐘緩衝，排隊或走錯路都來得及，人潮進來後再進室內館。台夫特排下午：市集若有開到 17:00，有 2 小時以上可以逛。", "d3": "最快的 EuroCity Direct（約 1 小時 30 分）只停 Amsterdam Zuid、Schiphol、Rotterdam、Antwerp 和 Brussels-Midi，不停 Central。較慢的 EuroCity（約 2 小時 07 分，每天約 16 班）有停 Brussel-Centraal。去尿尿小童與大廣場要用哪一站，依訂到的車次決定。", "d4": "下午莫瑞泰斯，傍晚去海邊。想早點回來就把後面全部提早。隔天 D5 是換宿日，晚上早點休息。", "d5": "這天是換宿日，也是阿姆斯特丹的重點日。早上把行李放到烏特勒支飯店，空手去阿姆斯特丹：國家博物館、安妮之家、運河遊船三個都在這天，晚上回烏特勒支入住。梵谷博物館要逛比較久，移到 D7 下午。", "d6": "KKday 在 5/10（週一），訂購前先確認這天有出團。集合點在中央車站北側 De Ruijterkade 的 K7 Travel 集合點，07:45 集合、08:00 發車。平日去羊角村和風車村，團客比週末少。", "d7": "上午留在烏特勒支舊城，下午再去阿姆斯特丹看要逛比較久的梵谷博物館。早上不用趕火車，晚上回飯店收行李，隔天 06:15 出發去機場。", "d8": "烏特勒支到史基浦機場的直達火車班次很密（約每 15 分鐘一班）。提早到機場多留緩衝，退稅櫃台排隊或安檢人多都不怕。"};
+var EXTRA={"d1": [["Mobrigado", "便宜的烤鴨餐廳。靠近 Markthal，步行約 13 分（950 公尺）；離 CityHub 約 25 分，也離大教堂比較近。"], ["Warung Mini", "印尼小吃店，離旅館很近：CityHub 走過去只要 2 分（130 公尺），離 Markthal 約 14 分。"], ["Little Italy", "義大利麵、千層蛋糕，價格便宜。靠近 Markthal，步行約 8 分（600 公尺）；離 CityHub 約 20 分，離大教堂很近。"], ["burnt.", "烘焙店（IG：burnt.cakery）。IG 上寫週三到週六 12:00–22:00。離 CityHub 步行約 31 分（2.3 公里），是四間裡最遠的，Excel 已把它排成 D1 晚餐。"]]};
 var CHECKS=[
-["庫肯霍夫套票（5/6）","官網買「萊頓出發 Combi-ticket」，出發前 2–3 個月；選 09:00–09:30 入園時段。2027 年開放到 5/9。"],
-["比利時跨國列車（5/7）","出發前 1–2 個月在 NS International 官網訂早鳥票。確認車次停 Midi 還是 Central。"],
-["皇家美術博物館（5/7）","可到現場買；想確保時段就先上 fine-arts-museum.be 訂。"],
-["荷蘭博物館卡 Museumkaart（5/8）","€75，5/8 在莫瑞泰斯櫃台現場買；31 天內最多 5 次。其他館要先上官網預約，選 Museumkaart 票種。"],
-["莫瑞泰斯美術館 15:00 時段（5/8）","含在博物館卡內，先預約。"],
-["小孩堤防 WaterShuttle 船票（5/8）","來回 €19.50，order.watershuttle.nl，先查 2027 年班表。"],
-["荷蘭國家博物館 10:45（5/9）","含在博物館卡內，出發前一個月預約，週日較搶手。"],
-["安妮之家（5/9）","無現場售票，每週二荷蘭時間 10:00（台灣 16:00）開放六週後那一週的票，要準時搶。"],
-["阿姆斯特丹運河遊船 16:00（5/9）","出發前在官網預約。"],
-["KKday 風車村＋羊角村（5/10）","先確認 5/10 有出團；集合點 K7 Travel Meeting Point，07:45。"],
-["Dom 鐘塔 10:00（5/11）","建議先上網預約。"],
-["音樂鐘博物館（5/11）","出發前看官網要不要先訂時段。"],
-["梵谷博物館 15:00（5/11）","含在博物館卡內，預約 15:00 場次。"],
+["庫肯霍夫套票（5/6）","官網買「萊頓出發 Combi-ticket」，出發前 2–3 個月；選 09:00–09:30 入園時段。2027 年開放到 5/9。","https://tickets.keukenhof.nl/en-US/tickets?journey=public-transport"],
+["比利時跨國列車（5/7）","出發前 1–2 個月在 NS International 官網訂早鳥票。確認車次停 Midi 還是 Central。","https://www.nsinternational.com/en/out-and-about/eurocity-direct"],
+["皇家美術博物館（5/7）","只看一館 €10。可到現場買；想確保時段就先上 fine-arts-museum.be 訂。","https://fine-arts-museum.be/en"],
+["荷蘭博物館卡 Museumkaart（5/8）","€75，5/8 在莫瑞泰斯櫃台現場買；31 天內最多 5 次（非歐盟訪客的臨時卡限 3 館，詳見備忘頁）。這趟用 5 次：莫瑞泰斯、國家博物館、梵谷博物館、安妮之家、中央博物館（成人 €17.50，持卡免費）。買不買請先比價。其他館要先上官網預約，選 Museumkaart 票種。","https://www.museumkaart.nl"],
+["莫瑞泰斯美術館 11:00 時段（5/8）","含在博物館卡內，先預約（行程排 10:50–12:20）。","https://www.mauritshuis.nl/en/visit"],
+["荷蘭國家博物館 10:30（5/9）","含在博物館卡內，出發前一個月預約，週日較搶手。","https://www.rijksmuseum.nl/en/visit/practical-info/opening-hours-and-prices"],
+["安妮之家 20:30 場次（5/9）","無現場售票，每週二荷蘭時間 10:00（台灣 16:00）開放六週後那一週的票，要準時搶。","https://www.annefrank.org/en/museum/tickets/choose-your-ticket/"],
+["阿姆斯特丹運河遊船 18:05（5/9）","出發前在官網預約；提前 15 分鐘報到，航程約 60 分鐘。"],
+["KKday 風車村＋羊角村（5/10）","先確認 5/10 有出團；集合點 K7 Travel Meeting Point，07:45。","https://www.kkday.com"],
+["Dom 鐘塔 11:00 導覽（5/11）","建議先上網預約；先到 Domplein 9 報到，票價出發前看官網。","https://www.domtoren.nl/en/"],
+["梵谷博物館 13:00（5/9）","含在博物館卡內，預約 13:00 場次（行程排 12:45–14:45，接在國家博物館之後）。","https://www.vangoghmuseum.nl/en/visit/address-and-opening-hours"],
 ["訂房","鹿特丹 4 晚＋烏特勒支 3 晚，優先挑有洗衣機、離車站走路 15 分內的飯店。"],
 ["海外刷卡","出發前致電銀行，確認要當交通卡刷的信用卡或 Apple Pay 已開通海外消費與感應。"]
 ];
-var BUD=[
-["機票","TPE⇄AMS 來回（已訂）",35000,35000,"實際"],
-["住宿","鹿特丹 4 晚＋烏特勒支 3 晚，雙人房兩人分攤（每晚房價約 €140–200，一人約 €70–100）",18620,26600,"估算"],
-["KKday 套裝","5/10 風車村＋樂高小鎮＋羊角村（含午餐、遊船）",3334,3334,"實際"],
-["交通","NS 火車、跨國列車（布魯塞爾來回 €55–90）、電車、地鐵，各天票價加總約 €212–259",8056,9842,"估算"],
-["門票","庫肯霍夫 €30–40、皇家美術博物館 €10–15、Museumkaart €75、運河遊船 €18–22，合計約 €134–153",5092,5814,"估算"],
-["吃飯","外食和超市各半，合計約 €319–450",12122,17100,"估算"]
-];
+var BUD=[["機票", "TPE⇄AMS 來回（已訂）", 35000, "實際"], ["住宿｜鹿特丹", "CityHub 鹿特丹 4 晚（5/5–5/8），雙人房兩人分攤，一人每晚約 €70–100", 14400, "估算"], ["住宿｜烏特勒支", "Stayokay 烏特勒支 3 晚（5/9–5/11），雙人房兩人分攤，一人 3 晚約 NT$6,570（每晚約 NT$2,190，約 €61）", 6570, "查到的報價"], ["KKday 套裝", "5/10 風車村＋樂高小鎮＋羊角村（含午餐、遊船）", 3334, "實際"], ["交通", "NS 火車、跨國列車（布魯塞爾來回 €55–90）、電車、地鐵，各天票價加總約 €212–259", 9324, "估算"], ["門票｜庫肯霍夫套票", "含萊頓出發 854 巴士來回＋入園（5/6），€30–40", 1440, "估算"], ["門票｜皇家美術博物館", "布魯塞爾（5/7），只看一館 €10", 360, "估算"], ["門票｜荷蘭博物館卡", "Museumkaart €75（5/8 在莫瑞泰斯櫃台買）＋安妮之家訂位費 €1，涵蓋莫瑞泰斯、國家博物館、梵谷博物館、安妮之家、中央博物館", 2736, "待決定"], ["門票｜運河遊船", "阿姆斯特丹 LOVERS（5/9），€18–22", 792, "估算"], ["門票｜Dom 鐘塔", "烏特勒支登塔導覽（5/11），只能跟導覽，成人 €13.50", 486, "官網"], ["吃飯", "外食和超市各半，合計約 €319–450", 16200, "估算"]];
 var PEND=[
+["D5–D7 三晚住烏特勒支還是改住阿姆斯特丹","行程完全不改，只換 5/9、5/10、5/11 這三晚的住宿地點。烏特勒支（Stayokay）查到的報價是一人三晚 NT$6,570。　車資差額：住烏特勒支要多搭四趟烏特勒支↔阿姆（D5 早上、D5 深夜 23:30、D6 早上 06:40、D6 晚上 18:30，每趟一人 €10，合計 €40）；住阿姆則是 D7 整天在烏特勒支，要多來回兩趟（€20）。淨省 €20＝NT$720，這部分確定。　另外兩段是對調、住哪邊都要搭：D5 早上放行李從「鹿特丹→烏特勒支 €13.80」變成「鹿特丹→阿姆」，D8 早上去機場從「烏特勒支→機場 €11.60」變成「阿姆→機場」。D8 這段住阿姆明顯便宜（阿姆到機場十幾分鐘，烏特勒支要 34 分鐘），D5 那段反過來貴一點，互抵後仍偏向阿姆省，抓 NT$900。這兩段的實際票價還沒查。　退票與匯差：海外刷卡手續費 1.5%（國際組織 1%＋發卡行 0.5%），退款時有些銀行退、有些不退，抓 NT$200 損失。　結論：阿姆一人三晚 NT$7,270 以內才划算，整間房三晚約 NT$14,500（約 €400）。超過就維持烏特勒支。五月阿姆市區雙人房要壓在這個價位不容易。　前提是烏特勒支還沒訂、或訂的是可免費取消；已經訂了不可退就不用考慮。"],
+["D1 晚餐 burnt. 的距離","地址 Bergweg 333 在鹿特丹北區，離 CityHub 2.2 公里。Google 地圖查：走路 30 分，搭大眾運輸也是 30 分，來回要花掉一小時。超過「走路 15 分就搭車」的原則，而且搭車省不了時間。要嘛當成一趟專程，要嘛換一家住宿附近的店。"],
 ["D5 改成「鹿特丹直接去阿姆斯特丹、行李寄存中央車站」","國家博物館 09:00 開、梵谷博物館 09:00 開（需預約定時票），可以排成一早進場。鹿特丹到阿姆斯特丹中央約 43–60 分。中央車站 NS 置物櫃各來源價格不一（約 €7–16／24 小時），要現場看價格與營業時間。烏特勒支飯店的晚間入住時間還沒確認。"],
-["把安妮之家移到 D6 晚上","KKday 約 17:45 回到中央車站，安妮之家開到 22:00。建議訂 19:00 場次。5/10 那週的票依規則推算約 3/30 開賣，還沒在官網確認。洗衣要改到 22:00 之後。"],
+["把安妮之家移到 D6 晚上","KKday 約 18:00 回到中央車站，安妮之家開到 22:00。建議訂 19:00 場次。5/10 那週的票依規則推算約 3/30 開賣，還沒在官網確認。洗衣要改到 22:00 之後。"],
 ["D2 萊頓到庫肯霍夫","854 號巴士的班次與時間還沒確認。想要輕鬆就維持較長的轉乘時間。"],
+["荷蘭博物館卡要不要買","加上 D7 的中央博物館（成人 €17.50，持卡免費），卡片又回到 5 次：莫瑞泰斯、國家博物館、梵谷博物館、安妮之家、中央博物館。卡 €75，安妮之家另付 €1 訂位費。出發前用各館當年票價再算一次。"],
 ["D3 去程停靠站","快車只停 Midi，要看訂到的車次，以及要不要搭較慢、有停 Central 的 EuroCity。"]
 ];
+var LK={"d1": [["NS｜荷蘭鐵路行程與票價", "https://www.ns.nl/en/journeyplanner/"], ["NS｜Intercity direct 加價", "https://www.ns.nl/en/products/intercity-direct-supplement"], ["Rijden de Treinen｜Schiphol→Rotterdam", "https://www.rijdendetreinen.nl/en/tickets/schiphol-airport/rotterdam-centraal"], ["9292｜荷蘭多營運商路線", "https://9292.nl/en/"], ["CityHub Rotterdam｜住宿資訊", "https://cityhub.com/rotterdam/faq/"]], "d2": [["Keukenhof｜公車＋門票", "https://tickets.keukenhof.nl/en-US/tickets?journey=public-transport"], ["Qbuzz｜Keukenhof 公車", "https://zhn.qbuzz.nl/keukenhof"], ["NS｜鹿特丹至萊頓", "https://www.ns.nl/trajecten/rotterdam-naar-leiden"], ["NS｜萊頓至代爾夫特", "https://www.ns.nl/en/routes/leiden-to-delft"], ["Rijden de Treinen｜Delft→Rotterdam", "https://www.rijdendetreinen.nl/tickets/delft/rotterdam-centraal"], ["台夫特市集公告", "https://www.delft.nl/markten-delft"], ["De Candelaer 藍瓷工坊", "https://www.candelaer.nl"], ["荷蘭政府｜國定假日", "https://www.government.nl/home/question-and-answer/work/public-holidays-in-the-netherlands"]], "d3": [["NS International｜Eurocity Direct", "https://www.nsinternational.com/en/out-and-about/eurocity-direct"], ["NS International｜布魯塞爾站點", "https://www.nsinternational.com/en/out-and-about/eurocity-direct-to-brussels"], ["SNCB/NMBS｜比利時境內火車", "https://www.belgiantrain.be/en"], ["比利時皇家美術館｜官方網站", "https://fine-arts-museum.be/en"]], "d4": [["Mauritshuis｜門票與開館", "https://www.mauritshuis.nl/en/visit"], ["和平宮｜訪客中心", "https://www.peacepalace.org/en/visit-the-peace-palace/visitors-centre"], ["HTM｜海牙感應付款", "https://www.htm.nl/en/tickets-and-subscriptions/ovpay"], ["HTM｜Kurhaus 站", "https://www.htm.nl/en/stops/kurhaus"], ["Rijden de Treinen｜Rotterdam→Den Haag", "https://www.rijdendetreinen.nl/en/tickets/rotterdam-centraal/den-haag-centraal"], ["荷蘭博物館卡", "https://www.museumkaart.nl"]], "d5": [["NS｜烏特勒支至鹿特丹", "https://www.ns.nl/trajecten/utrecht-naar-rotterdam"], ["Rijksmuseum｜開館與票價", "https://www.rijksmuseum.nl/en/visit/practical-info/opening-hours-and-prices"], ["Anne Frank House｜預約時段", "https://www.annefrank.org/en/museum/tickets/choose-your-ticket/"], ["GVB｜阿姆斯特丹付款方式", "https://www.gvb.nl/en/Payment-options"], ["LOVERS｜一小時運河遊船", "https://www.lovers.nl/amsterdam-city-canal-cruises/1-h-amsterdam-day-canal-cruise/"], ["Rijden de Treinen｜Utrecht→Amsterdam", "https://www.rijdendetreinen.nl/en/tickets/utrecht-centraal/amsterdam-centraal"], ["Stayokay Utrecht Centrum｜青旅", "https://www.stayokay.com/en/hostel/utrecht-centrum"]], "d6": [["KKday 風車村＋羊角村", "https://www.kkday.com"], ["Rijden de Treinen｜Utrecht→Amsterdam", "https://www.rijdendetreinen.nl/en/tickets/utrecht-centraal/amsterdam-centraal"]], "d7": [["Dom Tower｜塔樓導覽", "https://www.domtoren.nl/en/"], ["Van Gogh Museum｜開館時間", "https://www.vangoghmuseum.nl/en/visit/address-and-opening-hours"], ["Rijden de Treinen｜Amsterdam→Utrecht", "https://www.rijdendetreinen.nl/en/tickets/amsterdam-centraal/utrecht-centraal"], ["GVB｜阿姆斯特丹付款方式", "https://www.gvb.nl/en/Payment-options"]], "d8": [["NS｜烏特勒支至Schiphol", "https://www.ns.nl/en/routes/utrecht-to-schiphol-airport"], ["Schiphol｜機場報到", "https://www.schiphol.nl/en/prepare-for-your-flight-at-schiphol/check-in/"], ["NS｜搭火車至機場", "https://www.ns.nl/en/travel/destinations/taking-the-train-to-the-airport"]]};
+var SRC=[["火車與市區交通", [["NS｜荷蘭鐵路行程與票價", "https://www.ns.nl/en/journeyplanner/", "國內列車：輸入實際日期、起迄站及抵達時間；確認月台、工程、費率。"], ["NS｜感應信用卡／OVpay", "https://www.ns.nl/en/travel/check-in-check-out/debit-card", "一人一卡（或一裝置）；同一方式進出站，勿交叉用實體卡及手機。"], ["OVpay｜荷蘭大眾運輸", "https://www.ovpay.nl/en", "各營運商轉乘時依讀卡機規則進出；海外卡是否可用取決於發卡行。"], ["NS｜Intercity direct 加價", "https://www.ns.nl/en/products/intercity-direct-supplement", "Schiphol–Rotterdam 高速區段搭指定列車需另付加價；可月台加價機、網路購買。"], ["NS｜搭火車至機場", "https://www.ns.nl/en/travel/destinations/taking-the-train-to-the-airport", "火車站在機場航廈下方；指定高速段需加價。"], ["NS｜鹿特丹至萊頓", "https://www.ns.nl/trajecten/rotterdam-naar-leiden", "約35分鐘；目前參考 €9.80，出發日再查。"], ["NS｜萊頓至代爾夫特", "https://www.ns.nl/en/routes/leiden-to-delft", "約21分鐘；目前參考 €6.60，出發日再查。"], ["NS｜烏特勒支至鹿特丹", "https://www.ns.nl/trajecten/utrecht-naar-rotterdam", "反向目前參考42分鐘、€13.80；去程實際票價待查。"], ["NS｜烏特勒支至Schiphol", "https://www.ns.nl/en/routes/utrecht-to-schiphol-airport", "直達約34分鐘，官網參考 €11.60 起。"], ["9292｜荷蘭多營運商路線", "https://9292.nl/en/", "查火車、電車、公車、轉乘、步行及各段票價；設定2027日期。"], ["RET｜鹿特丹市區大眾運輸", "https://www.ret.nl/en/", "備用：鹿特丹市區電車／地鐵／公車，查路線與票價。"], ["HTM｜海牙感應付款", "https://www.htm.nl/en/tickets-and-subscriptions/ovpay", "電車／公車每趟上下車感應同一卡；距離計價。"], ["HTM｜Kurhaus 站", "https://www.htm.nl/en/stops/kurhaus", "可查電車1及其他路線；施工可能改站，當日查詢。"], ["HTM｜路網（2026/08）", "https://www.htm.nl/media/gscmjwp4/26010htm_a4haltekrt_aug2026_trambus_web.pdf", "電車1連接Delft、海牙、Scheveningen；2027需複核。"], ["GVB｜阿姆斯特丹付款方式", "https://www.gvb.nl/en/Payment-options", "電車／地鐵／公車支援感應卡；市區票不含NS跨城火車。"], ["SNCB/NMBS｜比利時境內火車", "https://www.belgiantrain.be/en", "查 Bruxelles-Midi／Brussel-Zuid 至 Bruxelles-Central；若國際票未含該段，先另購。"], ["NS International｜Eurocity Direct", "https://www.nsinternational.com/en/out-and-about/eurocity-direct", "Rotterdam–Brussels Midi 最快90分鐘；單程 Saver €20 起；指定車次。"], ["NS International｜布魯塞爾站點", "https://www.nsinternational.com/en/out-and-about/eurocity-direct-to-brussels", "Eurocity Direct 到 Brussels-Midi，不是 Brussels-Central。"], ["Qbuzz｜Keukenhof 公車", "https://zhn.qbuzz.nl/keukenhof", "Leiden–Keukenhof 854 季節公車，2027 路線及時刻出發前複核。"], ["Keukenhof｜公車＋門票", "https://tickets.keukenhof.nl/en-US/tickets?journey=public-transport", "2027 套票開賣後查價格、乘車站及預約時段；不得重複計價。"], ["Qbuzz｜花園一日遊", "https://zhn.qbuzz.nl/dagjekeukenhof", "2026 公車往返＋入園套票參考；2027 定價未確認。"]]], ["票價參考", [["Rijden de Treinen｜Schiphol→Rotterdam", "https://www.rijdendetreinen.nl/en/tickets/schiphol-airport/rotterdam-centraal", "第三方即期普通二等票€16.40；高速車另加NS公布€3.20。"], ["Rijden de Treinen｜Delft→Rotterdam", "https://www.rijdendetreinen.nl/tickets/delft/rotterdam-centraal", "第三方即期普通二等票€4.40。"], ["Rijden de Treinen｜Rotterdam→Den Haag", "https://www.rijdendetreinen.nl/en/tickets/rotterdam-centraal/den-haag-centraal", "第三方即期普通二等票€6.40；當日以NS為準。"], ["Rijden de Treinen｜Den Haag→Rotterdam", "https://www.rijdendetreinen.nl/en/tickets/den-haag-centraal/rotterdam-centraal", "第三方即期普通二等票€6.40。"], ["Rijden de Treinen｜Rotterdam→Utrecht", "https://www.rijdendetreinen.nl/en/tickets/rotterdam-centraal/utrecht-centraal", "第三方即期普通二等票€13.80；反向NS官網參考相同。"], ["Rijden de Treinen｜Utrecht→Amsterdam", "https://www.rijdendetreinen.nl/en/tickets/utrecht-centraal/amsterdam-centraal", "第三方即期普通二等票€10.00。"], ["Rijden de Treinen｜Amsterdam→Utrecht", "https://www.rijdendetreinen.nl/en/tickets/amsterdam-centraal/utrecht-centraal", "第三方即期普通二等票€10.00。"], ["HTM｜2027計價", "https://www.htm.nl/reisproducten/producten-tarieven/", "2027成人OVpay基本費€1.21＋每公里€0.210；實際路程和轉乘依讀卡紀錄。"], ["GVB｜2027計價", "https://www.gvb.nl/en/prices", "2027成人OVpay基本費€1.21＋每公里€0.227；實際行程與車資以官方為準。"], ["Rome2Rio｜Rotterdam Centraal→Utrecht", "https://www.rome2rio.com/Train/Rotterdam-Centraal-Station/Utrecht", "第三方現行參考，最快37分鐘；班次以NS為準。"], ["Rome2Rio｜Utrecht Centraal→Amsterdam Centraal", "https://www.rome2rio.com/nl/Train/Station-Utrecht-Centraal/Station-Amsterdam-Centraal", "第三方現行參考，直達約26分鐘；以NS為準。"], ["Rome2Rio｜Rotterdam→Den Haag Centraal", "https://www.rome2rio.com/Train/Rotterdam/Den-Haag-Den-Haag-Centraal", "第三方現行參考約26分鐘；以NS為準。"]]], ["景點與票券", [["Mauritshuis｜門票與開館", "https://www.mauritshuis.nl/en/visit", "週六通常10:00–18:00，建議預約時段。"], ["和平宮｜訪客中心", "https://www.peacepalace.org/en/visit-the-peace-palace/visitors-centre", "週六一般12:00–16:00；宮內需另核對導覽。"], ["Rijksmuseum｜開館與票價", "https://www.rijksmuseum.nl/en/visit/practical-info/opening-hours-and-prices", "每天09:00–17:00，須預約開始時段。"], ["Van Gogh Museum｜開館時間", "https://www.vangoghmuseum.nl/en/visit/address-and-opening-hours", "2027年3–9月一般09:00–18:00，需預約時段。"], ["Van Stapele｜餅乾店時間", "https://vanstapele.com/en", "10:00營業，16:00前保證有餅乾；售罄或最遲18:00閉店。"], ["王宮｜開放日曆", "https://www.paleisamsterdam.nl/en/visit/", "依官方活動調整開放；晚間不保證室內參觀。"], ["LOVERS｜一小時運河遊船", "https://www.lovers.nl/amsterdam-city-canal-cruises/1-h-amsterdam-day-canal-cruise/", "不同碼頭及季節出發時間；指定中央車站碼頭，提前報到。"], ["Anne Frank House｜預約時段", "https://www.annefrank.org/en/museum/tickets/choose-your-ticket/", "每週二荷蘭時間10點釋出六週後門票，參觀約一小時；票不可改期。"], ["Dom Tower｜塔樓導覽", "https://www.domtoren.nl/en/", "事先訂票、Domplein 9遊客中心集合；規劃60分鐘導覽。"], ["Centraal Museum｜開館", "https://www.centraalmuseum.nl/en/plan-your-visit", "週二至週日11:00–17:00。"], ["比利時皇家美術館｜官方網站", "https://fine-arts-museum.be/en", "核對實際館區、票券與開放時間；本表未鎖定展館。"]]], ["住宿、機場與其他", [["Schiphol｜機場報到", "https://www.schiphol.nl/en/prepare-for-your-flight-at-schiphol/check-in/", "確認航空公司報到／行李託運截止、登機門及安檢。"], ["荷蘭政府｜國定假日", "https://www.government.nl/home/question-and-answer/work/public-holidays-in-the-netherlands", "5/5解放日、2027/5/6耶穌升天日；以當年假日時刻為準。"], ["CityHub Rotterdam｜住宿資訊", "https://cityhub.com/rotterdam/faq/", "標準入住15:00；可查寄放行李、入住及退房規則。"], ["Stayokay Utrecht Centrum｜青旅", "https://www.stayokay.com/en/hostel/utrecht-centrum", "確認提前寄物、入住時間、深夜辦理入住及費用；未替你確認訂房。"], ["Google Maps｜步行規劃", "https://www.google.com/maps", "各段按地理作規劃估算；點擊每段連結開啟起點／終點步行路線。"]]]];
+var sl=document.getElementById("srclist");SRC.forEach(function(g){var d=document.createElement("details");d.className="mp";d.open=true;var h="<summary>"+esc(g[0])+"（"+g[1].length+"）</summary>";g[1].forEach(function(r){h+='<div class="check"><div style="min-width:0"><a href="'+r[1]+'" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:600">'+esc(r[0])+'</a><span class="d">'+esc(r[2])+"</span></div></div>"});d.innerHTML=h;sl.appendChild(d)});
+var STOPS={"d1": [["史基浦機場", 52.3105, 4.7683], ["鹿特丹中央站", 51.9244, 4.4694], ["CityHub 鹿特丹", 51.9153, 4.4755], ["Markthal 拱廊市場", 51.92, 4.487], ["Andalus Fish（約略位置）", 51.9204, 4.4878], ["方塊屋", 51.9203, 4.4906], ["Blaaktoren 鉛筆屋（約略位置）", 51.9198, 4.4893], ["Willemswerf（約略位置）", 51.917, 4.485], ["聖勞倫斯大教堂", 51.9215, 4.4852], ["博物館公園（約略位置）", 51.919, 4.472], ["CityHub 鹿特丹", 51.9153, 4.4755], ["burnt.", 51.9324, 4.4703], ["CityHub 鹿特丹", 51.9153, 4.4755]], "d2": [["CityHub 鹿特丹", 51.9153, 4.4755], ["鹿特丹中央站", 51.9244, 4.4694], ["萊頓中央站", 52.1665, 4.4814], ["庫肯霍夫", 52.2697, 4.5465], ["萊頓中央站", 52.1665, 4.4814], ["台夫特車站", 52.0069, 4.356], ["台夫特老城（Markt）（約略位置）", 52.0116, 4.3576], ["台夫特車站", 52.0069, 4.356], ["鹿特丹中央站", 51.9244, 4.4694], ["CityHub 鹿特丹", 51.9153, 4.4755]], "d3": [["CityHub 鹿特丹", 51.9153, 4.4755], ["鹿特丹中央站", 51.9244, 4.4694], ["布魯塞爾 Midi 站", 50.8357, 4.3366], ["布魯塞爾 Central 站", 50.8456, 4.3571], ["皇家美術博物館", 50.842, 4.359], ["尿尿小童（約略位置）", 50.845, 4.3499], ["布魯塞爾大廣場", 50.8467, 4.3525], ["聖休伯特拱廊街", 50.8485, 4.3544], ["布魯塞爾 Central 站", 50.8456, 4.3571], ["布魯塞爾 Midi 站", 50.8357, 4.3366], ["鹿特丹中央站", 51.9244, 4.4694], ["CityHub 鹿特丹", 51.9153, 4.4755]], "d4": [["CityHub 鹿特丹", 51.9153, 4.4755], ["鹿特丹中央站", 51.9244, 4.4694], ["海牙中央站", 52.0802, 4.3249], ["莫瑞泰斯皇家美術館", 52.0804, 4.3143], ["德帕薩奇購物廊", 52.0781, 4.3114], ["Binnenhof 觀景點（約略位置）", 52.0795, 4.314], ["席凡寧根 Kurhaus", 52.1144, 4.2699], ["和平宮", 52.0867, 4.2958], ["海牙中央站", 52.0802, 4.3249], ["鹿特丹中央站", 51.9244, 4.4694], ["AH Westblaak", 51.9162, 4.4746], ["CityHub 鹿特丹", 51.9153, 4.4755]], "d5": [["CityHub 鹿特丹", 51.9153, 4.4755], ["鹿特丹中央站", 51.9244, 4.4694], ["烏特勒支中央站", 52.0894, 5.1101], ["Stayokay 烏特勒支（約略位置）", 52.0937, 5.118], ["烏特勒支中央站", 52.0894, 5.1101], ["阿姆斯特丹中央站", 52.3791, 4.9003], ["國家博物館", 52.36, 4.8852], ["梵谷博物館", 52.3584, 4.8811], ["Van Stapele 餅乾店", 52.372, 4.8934], ["九街（約略位置）", 52.3688, 4.8838], ["阿姆斯特丹王宮", 52.3732, 4.8914], ["水壩廣場（約略位置）", 52.3731, 4.8936], ["Lovers 運河遊船碼頭", 52.3786, 4.8972], ["Café Sonneveld（約略位置）", 52.3735, 4.888], ["安妮之家", 52.3752, 4.884], ["西教堂（約略位置）", 52.3745, 4.8838], ["阿姆斯特丹中央站", 52.3791, 4.9003], ["烏特勒支中央站", 52.0894, 5.1101], ["Stayokay 烏特勒支（約略位置）", 52.0937, 5.118]], "d7": [["Stayokay 烏特勒支（約略位置）", 52.0937, 5.118], ["聖馬丁主教座堂（約略位置）", 52.0911, 5.1213], ["Dom 鐘塔", 52.0907, 5.1214], ["迪克·布魯納與米飛兔雕像（約略位置）", 52.0878, 5.1171], ["Groeten uit Utrecht（約略位置）", 52.091, 5.119], ["Bond en Smolders（約略位置）", 52.0912, 5.1196], ["中央博物館", 52.0866, 5.1264], ["Mister NATA（約略位置）", 52.09, 5.118], ["Pizzeria Santa Lucia（約略位置）", 52.0899, 5.1148], ["HEMA（約略位置）", 52.0919, 5.1175], ["Hoog Catharijne", 52.0899, 5.1108], ["米飛兔交通號誌（約略位置）", 52.089, 5.116], ["Dapp Frietwinkel（約略位置）", 52.0928, 5.1186], ["Stayokay 烏特勒支（約略位置）", 52.0937, 5.118]], "d8": [["Stayokay 烏特勒支（約略位置）", 52.0937, 5.118], ["烏特勒支中央站", 52.0894, 5.1101], ["史基浦機場", 52.3105, 4.7683]], "d6": [["烏特勒支中央站", 52.0894, 5.1101], ["阿姆斯特丹中央站", 52.3791, 4.9003], ["KKday 集合點（大約位置）", 52.3806, 4.9035], ["桑斯安斯風車村", 52.475, 4.816], ["羊角村", 52.739, 6.078], ["阿姆斯特丹中央站", 52.3791, 4.9003], ["烏特勒支中央站", 52.0894, 5.1101]], "ov": [["鹿特丹（住 D1–D4）", 51.9244, 4.4694], ["烏特勒支（住 D5–D7）", 52.0894, 5.1101], ["阿姆斯特丹", 52.3791, 4.9003], ["史基浦機場", 52.3105, 4.7683], ["萊頓", 52.1665, 4.4814], ["庫肯霍夫", 52.2697, 4.5465], ["台夫特", 52.0069, 4.356], ["海牙", 52.0802, 4.3249], ["席凡寧根", 52.1144, 4.2699], ["小孩堤防", 51.883, 4.64], ["布魯塞爾", 50.8357, 4.3366], ["桑斯安斯風車村", 52.475, 4.816], ["羊角村", 52.739, 6.078]]};
+
+
+
+
 var KEY="nlbe27-checks";
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}}
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function pname(b){var m=/<b>(.*?)<\/b>/.exec(b||"");return m?m[1].replace(/（.*?）/g,"").trim():""}
+function nl(s){return esc(s).split("　").filter(function(x){return x.trim()}).join("<br>")}
 function tags(s){return s.split(" ").map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("")}
 var tabs=document.getElementById("tabs"),main=document.getElementById("main");
 DAYS.forEach(function(d){var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.dataset.id=d.id;b.innerHTML=d.tab+"<small>"+d.md+"</small>";b.onclick=function(){show(d.id);try{history.replaceState(null,"","#"+d.id)}catch(e){location.hash=d.id}};tabs.appendChild(b)});
 function show(id){
   var d=DAYS.filter(function(x){return x.id===id})[0]||DAYS[0];
   [].forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.dataset.id===d.id?"true":"false")});
-  var h='<article class="card"><h2>'+esc(d.title)+'</h2><div class="date">'+esc(d.date)+'</div>';
+  var th=DTH[d.id]||["#888","136,136,136",""];
+  var h='<article class="card dayc" style="--dacc:'+th[0]+';--dtint:rgba('+th[1]+',.12);--dtint2:rgba('+th[1]+',.05)"><div class="dhead"><span class="dchip">'+esc(d.tab)+'</span><h2>'+esc(d.title)+'</h2><div class="date">'+esc(d.date)+'</div>'+(th[2]?'<div class="dtheme">'+esc(th[2])+'</div>':"")+'</div>';
+  var lk=LK[d.id];if(lk){h+='<details class="mp"><summary>官方連結（出發前再查一次）</summary>';lk.forEach(function(l){h+='<div style="margin:6px 0"><a href="'+l[1]+'" target="_blank" rel="noopener" style="color:var(--acc2)">'+esc(l[0])+'</a></div>'});h+='</details>'}
   if(d.fix)h+='<div class="fix">'+esc(d.fix)+'</div>';
   d.rows.forEach(function(r){
-    var isTag=/^(交通|必看|必拍|午餐|晚餐|超市|洗衣|休息|購票|彈性)/.test(r[1]);
-    h+='<div class="row"><div class="t">'+esc(r[0])+'</div><div class="b">'+(isTag?tags(r[1]):"")+esc(r[isTag?2:1])+(r[isTag?3:2]?'<span class="tip">'+esc(r[isTag?3:2])+'</span>':"")+'</div></div>';
+    var cmp=((r[5]||"").length+(r[9]&&r[9].length?r[9].reduce(function(a,g){return a+g[1].length},0):(r[4]||"").length)<90)&&!(r[9]&&r[9].some(function(g){return g[1].length>60}))?" cmp":"";
+    var side=(r[5]?'<span class="ch'+cmp+'"><b>與去趣不同</b>'+nl(r[5])+'</span>':"")
+      +((r[9]&&r[9].length)?r[9].map(function(g){return '<span class="nt'+cmp+' n-'+({'\u8981\u5148\u8a02':1,'\u71df\u696d\u6642\u9593':2,'\u4ea4\u901a':3,'\u63a1\u8cb7':4,'\u884c\u674e\u8207\u4f4f\u5bbf':5,'\u5099\u6848':6}[g[0]]||7)+'"><b>'+esc(g[0])+'</b>'+nl(g[1])+'</span>'}).join(""):(r[4]?'<span class="nt'+cmp+'"><b>\u5099\u8a3b</b>'+nl(r[4])+'</span>':""));
+    side=(r[6]?'<span class="bgx"><b>\u5178\u6545</b>'+nl(r[6])+'</span>':"")+side;
+    var slen=(r[6]||"").length+(r[5]||"").length+(r[9]&&r[9].length?r[9].reduce(function(a,g){return a+g[1].length},0):(r[4]||"").length);
+    var mlen=(r[2]||"").length+(r[3]||"").length+(r[7]||"").length+(r[8]||"").length;
+    var two=side&&slen>=10&&mlen>=10&&slen<=mlen*4;
+    h+='<div class="row"><div class="t">'+esc(r[0])+'</div><div class="b'+(two?' two':'')+'"><div class="mn">'+(r[1]?tags(r[1]):"")
+      +(r[2]?'<span class="mv">'+esc(r[2])+'</span>':"")
+      +(r[3]?'<span class="bd">'+r[3]+'</span>':"")
+      +(r[7]?'<span class="see"><b>看點</b>'+nl(r[7])+'</span>':"")
+      +(r[8]?'<span class="pho"><b>拍照與停留</b>'+nl(r[8])+'</span>':"")
+      +(side&&!two?'<details class="sd2"><summary>\u5178\u6545\u8207\u5099\u8a3b</summary>'+side+'</details>':"")+'</div>'
+      +(two?'<div class="sd"><details class="sd2"><summary>\u5178\u6545\u8207\u5099\u8a3b</summary>'+side+'</details></div>':"")+'</div></div>';
   });
+  var od=OLD[d.id];if(od&&od.rows&&od.rows.length){h+='<details class="mp"><summary>其他提醒（備案、購票、補給）</summary>';od.rows.forEach(function(r){var isTag=/^(交通|必看|必拍|午餐|晚餐|超市|洗衣|休息|購票|彈性)/.test(r[1]);h+='<div class="row"><div class="t">'+esc(r[0])+'</div><div class="b">'+(isTag?tags(r[1]):"")+esc(r[isTag?2:1])+(r[isTag?3:2]?'<span class="tip">'+esc(r[isTag?3:2])+'</span>':"")+'</div></div>'});if(od.meta)h+='<div class="meta">'+esc(od.meta)+'</div>';h+='<div class="cap">這些是先前手冊裡沒對到特定景點的提醒。</div></details>'}
+  var dn=DNOTE[d.id];if(dn)h+='<div class="note" style="margin-bottom:10px"><b>備註　</b>'+esc(dn)+'</div>';
+  var ex=EXTRA[d.id];if(ex){h+='<details class="mp"><summary>有空可去（去趣排了、Excel 沒給時間的候選，共 '+ex.length+' 處）</summary>';ex.forEach(function(e){h+='<div class="row"><div class="t">'+esc(e[0])+'</div><div class="b">'+esc(e[1])+'</div></div>'});h+='<div class="cap">店家說明來自你在去趣寫的筆記；步行時間為 Google 地圖查詢值（2026/12/28）。</div></details>'}
   h+='<div class="meta">'+esc(d.meta)+'</div></article>';
   main.innerHTML=h;
+  syncSide();
+  [].forEach.call(main.querySelectorAll('details[data-map]'),function(el){el.addEventListener('toggle',function(){if(el.open)initMap(el.dataset.map)})});
   var a=tabs.querySelector('[aria-selected="true"]');if(a&&a.scrollIntoView){try{tabs.scrollTo({left:a.offsetLeft-16,behavior:"auto"})}catch(e){}}
 }
-function route(){var id=(location.hash||"").slice(1);show(/^d[1-8]$/.test(id)?id:"d1")}
+var OV=[["d1","5/5 三","抵達鹿特丹","史基浦入境、拱廊市場、方塊屋"],["d2","5/6 四","庫肯霍夫＋台夫特","早上花園，下午台夫特舊城"],["d3","5/7 五","布魯塞爾一日遊","跨國列車、皇家美術博物館、大廣場"],["d4","5/8 六","海牙＋席凡寧根","莫瑞泰斯、和平宮、席凡寧根海灘"],["d5","5/9 日","換住烏特勒支","國家博物館、安妮之家、運河遊船"],["d6","5/10 一","KKday 風車村＋羊角村","07:45 集合，約 18:00 回"],["d7","5/11 二","烏特勒支＋梵谷","Dom 鐘塔、梵谷博物館"],["d8","5/12 三","返台","06:15 出門，11:00 班機"]];
+[].forEach.call(document.querySelectorAll('#overview details[data-map]'),function(el){el.addEventListener('toggle',function(){if(el.open)initMap(el.dataset.map)})});
+var ovd=document.getElementById("ovdays");OV.forEach(function(o){var a=document.createElement("a");a.href="#"+o[0];a.className="note";a.style.cssText="display:block;text-decoration:none;color:inherit";a.innerHTML="<b>"+o[0].toUpperCase()+"｜"+o[1]+"</b>　"+esc(o[2])+"<br><span style='color:var(--mut)'>"+esc(o[3])+"</span>";ovd.appendChild(a)});
+var VIEWS=[["overview","總覽"],["trip","行程"],["shop","必買"],["todo","票券"],["src","備忘／來源"],["budget","預算"],["pending","待確認"]],lastDay="d1",ptabs=document.getElementById("ptabs");
+VIEWS.forEach(function(v){var b=document.createElement("button");b.className="tab p";b.setAttribute("role","tab");b.dataset.v=v[0];b.textContent=v[1];b.onclick=function(){var h=v[0]==="trip"?lastDay:v[0];try{history.replaceState(null,"","#"+h)}catch(e){location.hash=h}route()};ptabs.appendChild(b)});
+function fitAll(){[].forEach.call(document.querySelectorAll("#bt textarea"),function(el){el.style.height="auto";el.style.height=(el.scrollHeight+2)+"px"})}
+function syncSide(){var o=window.innerWidth>=430;var l=document.querySelectorAll('.row details.sd2');for(var i=0;i<l.length;i++){l[i].open=o}}
+window.addEventListener("resize",function(){clearTimeout(window._sst);window._sst=setTimeout(syncSide,150)});
+function setView(v){
+  VIEWS.forEach(function(x){var el=x[0]==="trip"?main:document.getElementById(x[0]);if(el)el.hidden=(x[0]!==v)});
+  tabs.hidden=(v!=="trip");
+  [].forEach.call(ptabs.children,function(b){b.setAttribute("aria-selected",b.dataset.v===v?"true":"false")});
+  if(v==="budget")setTimeout(fitAll,0);
+}
+function route(){
+  var id=(location.hash||"").slice(1);
+  if(/^d[1-8]$/.test(id)){lastDay=id;setView("trip");show(id)}
+  else if(id&&id!=="trip"&&VIEWS.some(function(x){return x[0]===id})){setView(id)}
+  else if(id==="trip"){setView("trip");show(lastDay)}
+  else{setView("overview")}
+  window.scrollTo(0,0);
+}
 window.addEventListener("hashchange",route);route();
 var st=load(),cb=document.getElementById("checks");
-CHECKS.forEach(function(c,i){var id="c"+i;var w=document.createElement("div");w.className="check";w.innerHTML='<input type="checkbox" id="'+id+'"><label for="'+id+'">'+esc(c[0])+'<span class="d">'+esc(c[1])+'</span></label>';var inp=w.firstChild;inp.checked=!!st[id];inp.onchange=function(){var s=load();s[id]=inp.checked;save(s)};cb.appendChild(w)});
-var bt=document.getElementById("bt"),lo=0,hi=0;
-BUD.forEach(function(r){lo+=r[2];hi+=r[3];var tr=document.createElement("tr");tr.innerHTML="<td>"+esc(r[0])+"</td><td>"+esc(r[1])+'</td><td class="n">'+r[2].toLocaleString("en-US")+'</td><td class="n">'+r[3].toLocaleString("en-US")+"</td><td>"+esc(r[4])+"</td>";bt.appendChild(tr)});
-var tr=document.createElement("tr");tr.className="tot";tr.innerHTML='<td>總計</td><td>一人全程（8 天 7 夜）</td><td class="n">'+lo.toLocaleString("en-US")+'</td><td class="n">'+hi.toLocaleString("en-US")+"</td><td></td>";bt.appendChild(tr);
-var pe=document.getElementById("pend");PEND.forEach(function(p){var d=document.createElement("div");d.className="note";d.innerHTML="<b>"+esc(p[0])+"</b><br>"+esc(p[1]);pe.appendChild(d)});
+CHECKS.forEach(function(c,i){var id="c"+i;var w=document.createElement("div");w.className="check";w.innerHTML='<input type="checkbox" id="'+id+'"><label for="'+id+'">'+esc(c[0])+'<span class="d">'+esc(c[1])+'</span>'+(c[2]?'<a class="d" href="'+c[2]+'" target="_blank" rel="noopener" style="color:var(--acc2)">官方網站／購票</a>':'')+'</label>';var inp=w.firstChild;inp.checked=!!st[id];inp.onchange=function(){var s=load();s[id]=inp.checked;save(s)};cb.appendChild(w)});
+var bt=document.getElementById("bt"),BKEY="nlbe27-budget2";
+function loadBud(){try{var v=JSON.parse(localStorage.getItem(BKEY)||"null");if(Array.isArray(v)&&v.length)return v}catch(e){}return null}
+function saveBud(){try{localStorage.setItem(BKEY,JSON.stringify(bud))}catch(e){}}
+var bud=loadBud()||BUD.map(function(r){return r.slice()});
+var RATE=36;
+function fmt(n){return Math.round(n).toLocaleString("en-US")}
+function eur(n){return "€"+Math.round((+n||0)/RATE).toLocaleString("en-US")}
+function total(){var hi=0;bud.forEach(function(r){hi+=+r[2]||0});document.getElementById("thi").textContent=fmt(hi);var te=document.getElementById("teur");if(te)te.textContent=eur(hi);var t2=document.getElementById("thi2");if(t2)t2.textContent="NT$"+fmt(hi)}
+function renderBud(){
+  bt.innerHTML="";
+  bud.forEach(function(r,i){
+    var tr=document.createElement("tr");
+    function fit(el){el.style.height="auto";el.style.height=(el.scrollHeight+2)+"px"}
+    function cell(k,cls,type){var td=document.createElement("td");var inp;
+      if(type==="area"){inp=document.createElement("textarea");inp.rows=1;inp.className=cls}
+      else{inp=document.createElement("input");inp.type=type;inp.className=cls}
+      inp.value=r[k];inp.setAttribute("aria-label","第"+(i+1)+"列");
+      inp.oninput=function(){r[k]=type==="number"?(inp.value===""?0:+inp.value):inp.value;if(type==="area")fit(inp);saveBud();total()};
+      td.appendChild(inp);tr.appendChild(td);if(type==="area")setTimeout(function(){fit(inp)},0)}
+    cell(0,"tx s","area");cell(1,"tx","area");cell(2,"num","number");
+    cell(3,"tx s","area");
+    var td=document.createElement("td");var del=document.createElement("button");del.className="tb";del.textContent="刪除";del.onclick=function(){bud.splice(i,1);saveBud();renderBud()};td.appendChild(del);tr.appendChild(td);
+    bt.appendChild(tr);
+  });
+  var t=document.createElement("tr");t.className="tot";t.innerHTML='<td>總計</td><td>一人全程（8 天 7 夜）</td><td class="n" id="thi"></td><td></td><td></td>';bt.appendChild(t);total();
+}
+renderBud();setTimeout(fitAll,0);
+addEventListener("resize",function(){fitAll()});
+
+var RKEY="nlbe27-rate";
+try{var sr=parseFloat(localStorage.getItem(RKEY));if(sr>0)RATE=sr}catch(e){}
+var cE=document.getElementById("cEur"),cN=document.getElementById("cNtd"),cR=document.getElementById("cRate");
+cR.value=RATE;cE.value=100;cN.value=Math.round(100*RATE);
+function syncRate(){var v=parseFloat(cR.value);if(v>0){RATE=v;try{localStorage.setItem(RKEY,String(v))}catch(e){}}}
+cE.oninput=function(){var v=parseFloat(cE.value);cN.value=isNaN(v)?"":Math.round(v*RATE)};
+cN.oninput=function(){var v=parseFloat(cN.value);cE.value=isNaN(v)?"":Math.round(v/RATE*100)/100};
+cR.oninput=function(){syncRate();var v=parseFloat(cE.value);if(!isNaN(v))cN.value=Math.round(v*RATE);total()};
+
+document.querySelector("#budget .scroll").insertAdjacentHTML("afterend",'<div class="tools" style="margin:10px 0"><button class="tb" id="badd">新增一列</button><button class="tb" id="breset">重設為預設</button></div>');
+document.getElementById("badd").onclick=function(){bud.push(["新項目","",0,"自填"]);saveBud();renderBud()};
+document.getElementById("breset").onclick=function(){bud=BUD.map(function(r){return r.slice()});saveBud();renderBud()};
+var pe=document.getElementById("pend");PEND.forEach(function(p){var d=document.createElement("div");d.className="note";d.innerHTML="<b>"+esc(p[0])+"</b><br>"+nl(p[1]);pe.appendChild(d)});
 document.getElementById("theme").onclick=function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
 </script>
 </body>
