@@ -83,8 +83,82 @@ body{background:var(--bg);color:var(--fg);font:15px/1.65 "Noto Sans TC","PingFan
 header{padding:28px 0 12px}
 h1{font-size:clamp(24px,5vw,34px);margin:0 0 6px;line-height:1.25;text-wrap:balance}
 .sub{color:var(--mut);margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+.chips{display:flex;flex-wrap:nowrap;gap:8px;margin-top:14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips>*{flex:0 0 auto;white-space:nowrap}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--fg)}
+button.chip{cursor:pointer;font-family:inherit}
+button.chip.fl{border-color:var(--acc2)}
+button.chip.fl::before{content:"\2708\FE0E";margin-right:5px;color:var(--acc2)}
+button.chip:hover{border-color:var(--acc)}
+#bpw{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(10,14,20,.55);padding:max(16px,env(safe-area-inset-left,0px))}
+#bpw.on{display:flex}
+#bp{--mtx:#1b2530;--mmu:#5f6e7e;--mln:rgba(20,30,40,.16);--mfo:#8a7a4e;
+ position:relative;width:100%;max-width:452px;border-radius:14px;overflow:hidden;color:var(--mtx);
+ border:1px solid rgba(255,255,255,.55);
+ background:linear-gradient(142deg,#fdfefe 0%,#e9eef4 14%,#ffffff 27%,#dde4ec 41%,#f4f7fa 55%,#d6dee7 70%,#fbfcfe 85%,#e4eaf1 100%);
+ box-shadow:0 20px 56px rgba(8,14,22,.42),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.08);
+ animation:bpin .34s cubic-bezier(.2,.8,.3,1) both}
+#bp::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:14px;
+ background:repeating-linear-gradient(142deg,rgba(255,255,255,.5) 0 1px,rgba(10,20,30,.035) 1px 3px);opacity:.55}
+#bp::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;pointer-events:none;
+ background:linear-gradient(104deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 68%);
+ transform:translateX(-130%);animation:sheen 1.45s .3s cubic-bezier(.3,.6,.4,1) both}
+@keyframes sheen{to{transform:translateX(320%)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #bp{--mtx:#eaf0f7;--mmu:#9fb0c2;--mln:rgba(255,255,255,.18);--mfo:#d9c489;
+ border-color:rgba(255,255,255,.14);
+ background:linear-gradient(142deg,#39434f 0%,#222b35 14%,#44505e 27%,#1d252e 41%,#38424e 55%,#1a222a 70%,#404b58 85%,#232c36 100%);
+ box-shadow:0 20px 56px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.4)}
+ :root:not([data-theme="light"]) #bp::before{background:repeating-linear-gradient(142deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.18) 1px 3px);opacity:.7}
+ :root:not([data-theme="light"]) #bp::after{background:linear-gradient(104deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 68%)}}
+:root[data-theme="dark"] #bp{--mtx:#eaf0f7;--mmu:#9fb0c2;--mln:rgba(255,255,255,.18);--mfo:#d9c489;
+ border-color:rgba(255,255,255,.14);
+ background:linear-gradient(142deg,#39434f 0%,#222b35 14%,#44505e 27%,#1d252e 41%,#38424e 55%,#1a222a 70%,#404b58 85%,#232c36 100%);
+ box-shadow:0 20px 56px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.4)}
+:root[data-theme="dark"] #bp::before{background:repeating-linear-gradient(142deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.18) 1px 3px);opacity:.7}
+:root[data-theme="dark"] #bp::after{background:linear-gradient(104deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 68%)}
+@keyframes bpin{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+#bp>*{position:relative;z-index:1}
+#bp .b-hd{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;
+ border-bottom:1px solid var(--mln);font-size:11px;letter-spacing:.13em;color:var(--mmu);
+ background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0))}
+:root[data-theme="dark"] #bp .b-hd{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0))}
+#bp .b-hd b{font-size:13px;letter-spacing:.05em;color:var(--mtx)}
+#bp .b-hd b::before{content:"\2708\FE0E";margin-right:6px;color:var(--mfo)}
+#bp .b-bd{padding:18px 15px 2px}
+#bp .b-rt{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+#bp .b-ap{text-align:center}
+#bp .b-ap .b-cd{font-size:33px;font-weight:700;line-height:1;letter-spacing:.05em;
+ background:linear-gradient(175deg,var(--mtx) 20%,var(--mmu) 55%,var(--mtx) 85%);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+#bp .b-ap .b-tm{font-size:15px;margin-top:5px;font-variant-numeric:tabular-nums}
+#bp .b-ap .b-nm{font-size:10.5px;color:var(--mmu);margin-top:3px}
+#bp .b-path{position:relative;height:30px}
+#bp .b-path i{position:absolute;left:0;right:0;top:14px;height:0;border-top:1px dashed var(--mln)}
+#bp .b-path u{position:absolute;left:0;right:0;top:14px;height:0;border-top:1.5px solid var(--mfo);width:0;animation:bpline 1.5s .18s ease-in-out forwards}
+#bp .b-path s{position:absolute;top:1px;left:0;color:var(--mfo);font-size:17px;text-decoration:none;animation:bpfly 1.5s .18s ease-in-out forwards}
+@keyframes bpline{to{width:100%}}
+@keyframes bpfly{from{left:0}to{left:calc(100% - 17px)}}
+#bp .b-per{border-top:1px dashed var(--mln);margin:16px 0 0;position:relative}
+#bp .b-per::before,#bp .b-per::after{content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+#bp .b-per::before{left:-10px}#bp .b-per::after{right:-10px}
+#bp .b-gr{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding:15px}
+#bp .b-gr div span{display:block;font-size:10px;letter-spacing:.1em;color:var(--mmu);margin-bottom:2px}
+#bp .b-gr div b{font-size:14px;font-weight:600}
+#bp .b-tk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 15px 13px}
+#bp .b-tk div{border:1px solid var(--mln);border-radius:6px;padding:6px 8px;text-align:center;background:rgba(255,255,255,.3)}
+:root[data-theme="dark"] #bp .b-tk div{background:rgba(255,255,255,.05)}
+#bp .b-tk span{display:block;font-size:9.5px;letter-spacing:.1em;color:var(--mmu)}
+#bp .b-tk b{font-size:12px;font-weight:600}
+#bp .b-bc{height:38px;margin:0 15px 12px;border-radius:4px;
+ background:repeating-linear-gradient(90deg,var(--mtx) 0 2px,transparent 2px 4px,var(--mtx) 4px 5px,transparent 5px 9px,var(--mtx) 9px 12px,transparent 12px 14px);
+ opacity:.8}
+#bp .b-ft{padding:0 15px 14px;font-size:11.5px;color:var(--mmu);line-height:1.65}
+#bp .b-cl{width:100%;border:0;border-top:1px solid var(--mln);background:rgba(255,255,255,.25);color:var(--mtx);padding:12px;font-size:13px;cursor:pointer;font-family:inherit;letter-spacing:.05em}
+:root[data-theme="dark"] #bp .b-cl{background:rgba(255,255,255,.05)}
+#bp .b-cl:hover{background:rgba(255,255,255,.5)}
+:root[data-theme="dark"] #bp .b-cl:hover{background:rgba(255,255,255,.1)}
+@media(prefers-reduced-motion:reduce){#bp,#bp::after{animation:none}#bp::after{display:none}#bp .b-path u{animation:none;width:100%}#bp .b-path s{animation:none;left:calc(100% - 17px)}}
 .tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 button{font:inherit;cursor:pointer;color:var(--fg)}
 .tb{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px}
@@ -155,14 +229,16 @@ footer{color:var(--mut);font-size:12.5px;padding:10px 0 40px}
 <h1>荷蘭．比利時自由行隨身手冊</h1>
 <p class="sub">2027/5/5（三）–5/12（三）｜版本 B：鹿特丹 4 晚（5/5–5/8）＋烏特勒支 3 晚（5/9–5/11）</p>
 <div class="chips">
-<span class="chip">去程 5/4 22:50 TPE → 5/5 07:40 AMS</span>
-<span class="chip">回程 5/12 11:00 AMS → 5/13 06:15 TPE</span>
-<span class="chip">全程只換宿 1 次（5/9 早上）</span>
+<button class="chip fl" data-f="out">去程 5/4 22:50 TPE→AMS 07:40</button>
+<button class="chip fl" data-f="back">回程 5/12 11:00 AMS→TPE 06:15</button>
+<span class="chip">只換宿 1 次（5/9 早上）</span>
+<button class="chip tb" id="theme">切換深淺色</button>
 </div>
-<div class="tools"><button class="tb" id="theme">切換深淺色</button></div>
 </header>
 <nav><div class="tabs" id="ptabs" role="tablist"></div><div class="tabs" id="tabs" role="tablist" style="margin-top:8px"></div></nav>
 </div>
+
+<div id="bpw" role="dialog" aria-modal="true" aria-label="機票資訊"><div id="bp"></div></div>
 
 <div class="wrap"><main id="main"></main></div>
 
@@ -353,6 +429,28 @@ document.querySelector("#budget .scroll").insertAdjacentHTML("afterend",'<div cl
 document.getElementById("badd").onclick=function(){bud.push(["新項目","",0,"自填"]);saveBud();renderBud()};
 document.getElementById("breset").onclick=function(){bud=BUD.map(function(r){return r.slice()});saveBud();renderBud()};
 var pe=document.getElementById("pend");PEND.forEach(function(p){var d=document.createElement("div");d.className="note";d.innerHTML="<b>"+esc(p[0])+"</b><br>"+nl(p[1]);pe.appendChild(d)});
+var FL={out:{tag:"去程 OUTBOUND",date:"2027/5/4（二）起飛",fc:"TPE",fn:"臺北 桃園",dep:"22:50",tc:"AMS",tn:"阿姆斯特丹 史基浦",arr:"07:40",ad:"5/5（三）抵達",dur:"約 14 小時 50 分",tz:"台北比阿姆快 6 小時",ft:"落地後抓 145 分鐘入境、領行李、整理，10:20 搭上往鹿特丹的火車。"},
+back:{tag:"回程 RETURN",date:"2027/5/12（三）起飛",fc:"AMS",fn:"阿姆斯特丹 史基浦",dep:"11:00",tc:"TPE",tn:"臺北 桃園",arr:"06:15",ad:"5/13（四）抵達",dur:"約 13 小時 15 分",tz:"阿姆比台北慢 6 小時",ft:"當天一早從烏特勒支搭火車到機場，行李前一晚先收。"}};
+var bpw=document.getElementById("bpw"),bpc=document.getElementById("bp");
+function openBP(k){var f=FL[k];if(!f)return;
+ bpc.innerHTML='<div class="b-hd"><b>'+esc(f.tag)+'</b><span>BOARDING PASS</span></div>'
+ +'<div class="b-bd"><div class="b-rt">'
+ +'<div class="b-ap"><div class="b-cd">'+esc(f.fc)+'</div><div class="b-tm">'+esc(f.dep)+'</div><div class="b-nm">'+esc(f.fn)+'</div></div>'
+ +'<div class="b-path"><i></i><u></u><s>\u2708\uFE0E</s></div>'
+ +'<div class="b-ap"><div class="b-cd">'+esc(f.tc)+'</div><div class="b-tm">'+esc(f.arr)+'</div><div class="b-nm">'+esc(f.tn)+'</div></div>'
+ +'</div><div class="b-per"></div></div>'
+ +'<div class="b-gr"><div><span>日期</span><b>'+esc(f.date)+'</b></div><div><span>抵達</span><b>'+esc(f.ad)+'</b></div>'
+ +'<div><span>飛行時間</span><b>'+esc(f.dur)+'</b></div><div><span>時差</span><b>'+esc(f.tz)+'</b></div></div>'
+ +'<div class="b-tk"><div><span>航班</span><b>訂位後補</b></div><div><span>座位</span><b>訂位後補</b></div><div><span>登機門</span><b>當日看螢幕</b></div></div>'
+ +'<div class="b-bc"></div>'
+ +'<div class="b-ft">'+esc(f.ft)+'</div><button class="b-cl" type="button">關閉</button>';
+ bpw.classList.add("on");
+ bpc.querySelector(".b-cl").onclick=closeBP;
+ bpc.querySelector(".b-cl").focus()}
+function closeBP(){bpw.classList.remove("on");bpc.innerHTML=""}
+bpw.onclick=function(e){if(e.target===bpw)closeBP()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&bpw.classList.contains("on"))closeBP()});
+[].forEach.call(document.querySelectorAll("button.chip.fl"),function(b){b.onclick=function(){openBP(b.dataset.f)}});
 document.getElementById("theme").onclick=function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
 </script>
 </body>
